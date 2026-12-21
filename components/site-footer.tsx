@@ -40,13 +40,13 @@ const SOCIAL: { key: keyof typeof siteConfig.social; label: string; path: string
 ];
 
 const linkClass =
-  "group/link flex cursor-pointer items-center gap-2 py-1.5 text-[0.92rem] text-ink/80 transition-colors duration-200 hover:text-accent-bright focus-visible:text-accent-bright";
+  "group/link -mx-2 flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[0.92rem] text-ink/80 underline decoration-transparent decoration-1 underline-offset-4 transition-[color,background-color,text-decoration-color] duration-200 ease-out hover:bg-accent-soft/70 hover:text-accent-deep hover:decoration-current focus-visible:bg-accent-soft/70 focus-visible:text-accent-deep focus-visible:decoration-current";
 
 function Chevron() {
   return (
     <ChevronRight
       aria-hidden="true"
-      className="size-3.5 shrink-0 text-accent transition-[color,transform] duration-200 group-hover/link:translate-x-0.5 group-hover/link:text-accent-bright group-focus-visible/link:text-accent-bright"
+      className="size-3.5 shrink-0 text-accent transition-[color,transform] duration-200 ease-out group-hover/link:text-accent-deep group-focus-visible/link:text-accent-deep motion-safe:group-hover/link:translate-x-1 motion-safe:group-focus-visible/link:translate-x-1"
       strokeWidth={2.5}
     />
   );
@@ -58,7 +58,7 @@ function BrandIllustration() {
     <svg
       viewBox="0 0 180 80"
       aria-hidden="true"
-      className="mt-5 h-auto w-32 transition-transform duration-300 ease-out hover:-translate-y-1"
+      className="mt-5 h-auto w-32 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1"
     >
       <ellipse cx="90" cy="74" rx="82" ry="5" className="fill-accent/10" />
       <path d="M22 74c-6-16-2-30 8-40" className="fill-none stroke-sage" strokeWidth="2.5" strokeLinecap="round" />
@@ -102,7 +102,7 @@ function FooterLandscape() {
       </svg>
       <svg
         viewBox="0 0 160 90"
-        className="pointer-events-auto absolute right-4 bottom-2 h-auto w-20 transition-transform duration-300 ease-out hover:-translate-y-1 sm:right-8 sm:w-24"
+        className="pointer-events-auto absolute right-4 bottom-2 h-auto w-20 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 sm:right-8 sm:w-24"
       >
         {/* trees */}
         <rect x="22" y="56" width="4" height="22" rx="2" className="fill-accent/70" />
@@ -131,7 +131,10 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-4 pt-10 pb-6 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-x-0">
         {/* Brand */}
         <div className="lg:border-r lg:border-line lg:pr-10">
-          <Link href="/" className="inline-block rounded-md" aria-label={`${siteConfig.name} — home`}>
+          <Link
+            href="/"
+            className="inline-block rounded-md transition-[transform,opacity] duration-300 ease-out hover:opacity-90 motion-safe:hover:scale-[1.03]"
+            aria-label={`${siteConfig.name} — home`}>
             <Logo className="h-12" />
           </Link>
           <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-muted">
@@ -146,7 +149,7 @@ export function SiteFooter() {
                     href={siteConfig.social[key]!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent transition-[background-color,border-color,color,transform] duration-200 hover:scale-110 hover:border-accent-bright hover:bg-accent-soft hover:text-accent-bright focus-visible:scale-110"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent transition-[background-color,border-color,color,transform] duration-200 hover:border-accent hover:bg-accent-soft hover:text-accent-deep focus-visible:bg-accent-soft motion-safe:hover:scale-110"
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
                       <path d={path} />
@@ -167,10 +170,10 @@ export function SiteFooter() {
           return (
             <nav key={group.heading} aria-labelledby={headingId} className="lg:pl-10">
               <div className="group/heading flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent transition-transform duration-300 group-hover/heading:-rotate-6">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent transition-[background-color,color,transform] duration-300 ease-out group-hover/heading:bg-accent group-hover/heading:text-on-accent motion-safe:group-hover/heading:-rotate-6">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.9} />
                 </span>
-                <h2 id={headingId} className="text-lg font-bold text-accent transition-colors duration-200 hover:text-accent-bright">
+                <h2 id={headingId} className="text-lg font-bold text-accent transition-colors duration-200 group-hover/heading:text-accent-deep">
                   {group.heading}
                 </h2>
               </div>

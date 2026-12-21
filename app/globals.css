@@ -18,6 +18,8 @@
   --color-accent-soft: #e9f0e4;
   /* Brighter green for hover states (footer links) */
   --color-accent-bright: #278a45;
+  /* Dark green for header and footer hover text */
+  --color-accent-deep: #164e3b;
   --color-sage: #759879;
   --color-beige: #f3eee5;
   --color-clay: #cdb994;
@@ -48,6 +50,7 @@
   --color-accent-strong: #93d6b0;
   --color-accent-soft: #1f3328;
   --color-accent-bright: #8fdcaf;
+  --color-accent-deep: #b4e6c9;
   --color-sage: #6f9a78;
   --color-beige: #252923;
   --color-clay: #9c8a62;

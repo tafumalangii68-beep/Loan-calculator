@@ -56,7 +56,7 @@ export function MobileNav({
                       aria-expanded={calculatorsOpen}
                       aria-controls="mobile-calculators"
                       onClick={() => setCalculatorsOpen((v) => !v)}
-                      className="flex w-full items-center justify-between rounded-md px-2 py-3 text-left text-ink hover:bg-beige"
+                      className="flex w-full items-center justify-between rounded-md px-2 py-3 text-left text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent-deep focus-visible:bg-accent-soft"
                     >
                       {link.mobileLabel ?? link.label}
                       <ChevronDown
@@ -71,7 +71,7 @@ export function MobileNav({
                             <Link
                               href={calc.href}
                               onClick={close}
-                              className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-beige hover:text-ink"
+                              className="block rounded-md px-2 py-2 text-sm text-muted transition-colors duration-200 hover:bg-accent-soft hover:text-accent-deep focus-visible:bg-accent-soft"
                             >
                               {calc.label}
                             </Link>
@@ -88,12 +88,12 @@ export function MobileNav({
                       close();
                       setAuthorOpen(true);
                     }}
-                    className="block w-full rounded-md px-2 py-3 text-left text-ink hover:bg-beige"
+                    className="block w-full rounded-md px-2 py-3 text-left text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent-deep focus-visible:bg-accent-soft"
                   >
                     {link.mobileLabel ?? link.label}
                   </button>
                 ) : (
-                  <Link href={link.href} onClick={close} className="block rounded-md px-2 py-3 text-ink hover:bg-beige">
+                  <Link href={link.href} onClick={close} className="block rounded-md px-2 py-3 text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent-deep focus-visible:bg-accent-soft">
                     {link.mobileLabel ?? link.label}
                   </Link>
                 )}

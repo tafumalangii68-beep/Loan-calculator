@@ -29,7 +29,7 @@ export function AuthorMenu({ author, label }: { author: Author; label: string })
           {label}
           <ChevronDown
             aria-hidden="true"
-            className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-closed:rotate-0!"
+            className="size-4 transition-transform duration-300 ease-out group-hover:rotate-180 group-focus-within:rotate-180 group-data-closed:rotate-0!"
           />
         </button>
         {/* Right-aligned: Author is the last menu item, so a centred box would run off the screen. */}

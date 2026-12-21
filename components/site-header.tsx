@@ -25,7 +25,10 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex h-[4.5rem] max-w-6xl lg:h-[88px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="rounded-md" aria-label={`${siteConfig.name} — home`}>
+        <Link
+          href="/"
+          className="rounded-md transition-[transform,opacity] duration-300 ease-out hover:opacity-90 motion-safe:hover:scale-[1.03]"
+          aria-label={`${siteConfig.name} — home`}>
           <Logo className="h-11 sm:h-12" />
         </Link>
 
