@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { AuthorProfile } from "@/components/author-profile";
 import { JsonLd } from "@/components/json-ld";
+import { emmaCarter } from "@/data/authors";
 import { SimplePage } from "@/components/simple-page";
 import { guides } from "@/data/guides";
 import { calculatorGuides } from "@/data/calculator-guides";
@@ -23,6 +25,11 @@ export default function AuthorPage() {
         intro={`Every calculator and guide on ${siteConfig.name} is written and maintained by the ${siteConfig.name} editorial team.`}
         related
       >
+        <section aria-labelledby="writer">
+          <h2 id="writer">Meet our writer</h2>
+          <AuthorProfile author={emmaCarter} />
+        </section>
+
         <section aria-labelledby="who">
           <h2 id="who">Who we are</h2>
           <p>

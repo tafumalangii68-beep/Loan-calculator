@@ -63,7 +63,7 @@ export function SiteSearch({ index }: { index: SearchEntry[] }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) close(); // click on backdrop
         }}
-        className="mx-auto mt-[12vh] w-[min(100%-2rem,36rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/40"
+        className="mx-auto mt-[12vh] w-[min(100%-2rem,36rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/40"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search aria-hidden="true" className="size-5 shrink-0 text-muted" />

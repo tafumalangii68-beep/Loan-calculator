@@ -78,6 +78,25 @@
   }
 }
 
+/* Author profile modal: fade and scale in (turned off below for reduced motion). */
+@keyframes author-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+@keyframes author-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.author-dialog[open] {
+  animation: author-dialog-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.author-dialog[open]::backdrop {
+  animation: author-backdrop-in 220ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

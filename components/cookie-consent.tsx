@@ -93,7 +93,7 @@ export function CookieConsent() {
       <dialog
         ref={dialogRef}
         aria-labelledby="cookie-settings-title"
-        className="m-auto w-[min(100%-2rem,32rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/40"
+        className="m-auto w-[min(100%-2rem,32rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/40"
       >
         <form
           method="dialog"
