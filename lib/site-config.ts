@@ -42,6 +42,17 @@ export const siteConfig = {
     analytics: null as { name: string; src: string } | null,
     marketing: null as { name: string; src: string } | null,
   },
+  /**
+   * Social profiles shown as icons in the footer. Paste the full profile URL to
+   * show an icon; leave it null to hide it. Only link accounts you own.
+   */
+  social: {
+    youtube: null as string | null,
+    pinterest: null as string | null,
+    facebook: null as string | null,
+    x: null as string | null,
+    linkedin: null as string | null,
+  },
 } as const;
 
 export interface NavLink {
@@ -92,37 +103,37 @@ export const mainNav: NavLink[] = [
   { href: "#author", label: "Author" },
 ];
 
+/** Footer link columns. "Cookie settings" is added to About as a button by the footer. */
 export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Calculators",
     links: [
-      { href: "/", label: "Loan calculator" },
-      { href: "/mortgage-loan-calculator", label: "Mortgage loan calculator" },
-      { href: "/auto-loan-calculator", label: "Auto loan calculator" },
-      { href: "/personal-loan-calculator", label: "Personal loan calculator" },
-      { href: "/student-loan-calculator", label: "Student loan calculator" },
-      { href: "/countries", label: "European countries" },
+      { href: "/", label: "Loan Calculator" },
+      { href: "/mortgage-loan-calculator", label: "Mortgage Loan Calculator" },
+      { href: "/auto-loan-calculator", label: "Auto Loan Calculator" },
+      { href: "/personal-loan-calculator", label: "Personal Loan Calculator" },
+      { href: "/student-loan-calculator", label: "Student Loan Calculator" },
+      { href: "/countries", label: "European Countries" },
     ],
   },
   {
     heading: "Blog",
     links: [
-      { href: "/blog", label: "All articles" },
-      { href: "/blog/how-loan-amortization-works", label: "How amortization works" },
-      { href: "/blog/apr-vs-interest-rate", label: "APR vs. interest rate" },
-      { href: "/blog/extra-loan-payments", label: "Paying extra on a loan" },
+      { href: "/blog", label: "All Articles" },
+      { href: "/blog/how-loan-amortization-works", label: "How Loan Interest Works" },
+      { href: "/blog/apr-vs-interest-rate", label: "APR vs. Interest Rate" },
+      { href: "/blog/extra-loan-payments", label: "Paying Off a Loan Early" },
       { href: "/faq", label: "FAQ" },
     ],
   },
   {
     heading: "About",
     links: [
-      { href: "/about", label: "About us" },
+      { href: "/about", label: "About Us" },
       { href: "/contact", label: "Contact" },
       { href: "/disclaimer", label: "Disclaimer" },
-      { href: "/privacy-policy", label: "Privacy policy" },
-      { href: "/terms-and-conditions", label: "Terms and conditions" },
-      { href: "/cookie-policy", label: "Cookie policy" },
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms-and-conditions", label: "Terms and Conditions" },
     ],
   },
 ];
