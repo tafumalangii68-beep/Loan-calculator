@@ -275,7 +275,7 @@ export function LoanCalculator({
           </p>
         </form>
 
-        <section ref={resultsRef} aria-labelledby={`${id}-results`} className="min-w-0 scroll-mt-24 lg:scroll-mt-32">
+        <section ref={resultsRef} aria-labelledby={`${id}-results`} className="min-w-0 scroll-mt-24 lg:scroll-mt-28">
           <h2 id={`${id}-results`} className="sr-only">
             Your results
           </h2>

@@ -178,7 +178,7 @@ export async function CountryPage({ country }: { country: Country }) {
           <p className="mt-2 max-w-2xl text-muted">
             Choose a loan type, then enter the amount, the nominal annual rate from your offer and the term.
           </p>
-          <div id="calculator" className="mt-6 scroll-mt-24 lg:scroll-mt-32">
+          <div id="calculator" className="mt-6 scroll-mt-24 lg:scroll-mt-28">
             <CountryCalculator
               config={{
                 currency: { code: country.currency, locale: country.locale },
