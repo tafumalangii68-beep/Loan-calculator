@@ -46,10 +46,9 @@ export default function GuidesPage() {
         <div>
           <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Loan guides by topic</h1>
           <p className="mt-3 text-lg leading-relaxed text-muted">
-            Plain-English guides grouped by subject, so you can find what you need. For the newest articles first, see
-            the{" "}
-            <Link href="/blog" className="link">
-              blog
+            Plain-English guides grouped by subject, with worked examples you can check in our{" "}
+            <Link href="/" className="link">
+              loan calculator
             </Link>
             .
           </p>

@@ -19,7 +19,7 @@ export default function AuthorPage() {
       <SimplePage
         title={title}
         path="/author"
-        intro={`Every calculator, blog post and guide on ${siteConfig.name} is written and maintained by the ${siteConfig.name} editorial team.`}
+        intro={`Every calculator and guide on ${siteConfig.name} is written and maintained by the ${siteConfig.name} editorial team.`}
         related
       >
         <section aria-labelledby="who">
@@ -47,8 +47,7 @@ export default function AuthorPage() {
             </li>
           </ul>
           <p>
-            Browse the articles by date on the <Link href="/blog">blog</Link> or by topic in our{" "}
-            <Link href="/guides">guides</Link>.
+            Browse all our articles by topic in our <Link href="/guides">guides</Link>.
           </p>
         </section>
 

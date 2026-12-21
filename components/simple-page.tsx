@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "./breadcrumbs";
 import { Container } from "./content-blocks";
-import { GuideCards } from "./guide-cards";
 import { LoanCategoryCards } from "./loan-category-cards";
 import { PageImage } from "./page-image";
 import { getPageImage } from "@/lib/images";
@@ -23,7 +22,7 @@ export function SimplePage({
   intro?: string;
   updated?: string;
   children: ReactNode;
-  /** Show calculator and blog cards under the content (for non-legal pages). */
+  /** Show calculator cards under the content (for non-legal pages). */
   related?: boolean;
   /** Optional full-width row (e.g. cards) between the hero and the text. */
   highlights?: ReactNode;
@@ -66,24 +65,14 @@ export function SimplePage({
         </div>
       )}
       {related && (
-        <>
-          <section aria-labelledby="calculators" className="mt-16">
-            <h2 id="calculators" className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-              Loan calculators
-            </h2>
-            <div className="mt-6">
-              <LoanCategoryCards />
-            </div>
-          </section>
-          <section aria-labelledby="from-the-blog" className="mt-16">
-            <h2 id="from-the-blog" className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-              From the blog
-            </h2>
-            <div className="mt-6">
-              <GuideCards />
-            </div>
-          </section>
-        </>
+        <section aria-labelledby="calculators" className="mt-16">
+          <h2 id="calculators" className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+            Loan calculators
+          </h2>
+          <div className="mt-6">
+            <LoanCategoryCards />
+          </div>
+        </section>
       )}
     </Container>
   );

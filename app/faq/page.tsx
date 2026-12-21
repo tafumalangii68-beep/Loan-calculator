@@ -31,7 +31,7 @@ export default function FaqPage() {
       <section aria-labelledby="still">
         <h2 id="still">Still have a question?</h2>
         <p>
-          Try the <Link href="/blog">LoanCalm blog</Link>, or <Link href="/contact">contact us</Link>.
+          Try our <Link href="/guides">loan guides</Link>, or <Link href="/contact">contact us</Link>.
         </p>
       </section>
     </SimplePage>
