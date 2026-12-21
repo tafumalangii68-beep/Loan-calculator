@@ -17,7 +17,7 @@ import { formatCurrency } from "@/lib/format";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 
 // The layout's "%s | LoanCalm" template doesn't apply to the root page, so the brand is written out here.
-const title = "Loan Calculator: Monthly Payment & Amortization | LoanCalm";
+const title = "Loan Calculator – Monthly Payments, Interest & Repayment | LoanCalm";
 const description =
   "Free loan calculator from LoanCalm. Enter the amount, rate and term to see your monthly payment, total interest and a full amortization schedule. Private, no sign-up.";
 
