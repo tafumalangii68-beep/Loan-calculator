@@ -75,11 +75,6 @@ export const calculatorNav: NavLink[] = [
     label: "Student loan calculator",
     description: "Student loan repayment and the effect of extra payments",
   },
-  {
-    href: "/countries",
-    label: "Loan calculators by country",
-    description: "Loan and mortgage calculators for 47 European countries",
-  },
 ];
 
 /**
@@ -90,9 +85,11 @@ export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/calculators", label: "Calculators" },
   { href: "/blog", label: "Blog" },
+  { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact", mobileLabel: "Contact us" },
+  { href: "/author", label: "Author" },
 ];
 
 export const footerNav: { heading: string; links: NavLink[] }[] = [

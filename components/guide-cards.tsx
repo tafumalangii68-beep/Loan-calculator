@@ -8,18 +8,24 @@ function excerpt(text: string, max = 120) {
   return text.length > max ? `${text.slice(0, max - 3).trimEnd()}…` : text;
 }
 
-/** Blog post cards with thumbnails. Pass `exclude` to hide the current post, `slugs` to pick posts. */
+/**
+ * Blog post cards with thumbnails. Pass `exclude` to hide the current post,
+ * `slugs` to pick posts, `newestFirst` to sort by publish date.
+ */
 export function GuideCards({
   exclude,
   slugs,
   headingLevel = "h3",
+  newestFirst = false,
 }: {
   exclude?: string;
   slugs?: string[];
   headingLevel?: "h2" | "h3";
+  newestFirst?: boolean;
 }) {
   const Heading = headingLevel;
   const items = guides.filter((g) => g.slug !== exclude && (!slugs || slugs.includes(g.slug)));
+  if (newestFirst) items.sort((a, b) => b.published.localeCompare(a.published));
 
   return (
     <ul className={`grid gap-5 sm:grid-cols-2 ${items.length >= 3 ? "lg:grid-cols-3" : ""}`}>

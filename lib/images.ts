@@ -35,6 +35,10 @@ export const pageImages: Record<string, SiteImage> = {
     src: "/images/blog.webp",
     alt: "Open notebook with charts and checklists, a magnifying glass and a pencil",
   },
+  "/guides": {
+    src: "/images/blog.webp",
+    alt: "Open notebook with charts and checklists, a magnifying glass and a pencil",
+  },
   "/blog/how-loan-amortization-works": {
     src: "/images/how-loan-amortization-works.webp",
     alt: "Stacked bar chart where the principal share of each payment grows and the interest share shrinks over time",

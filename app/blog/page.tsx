@@ -41,7 +41,7 @@ export default function GuidesPage() {
           All articles
         </h2>
         <div className="mt-6">
-          <GuideCards headingLevel="h3" />
+          <GuideCards headingLevel="h3" newestFirst />
         </div>
       </section>
 

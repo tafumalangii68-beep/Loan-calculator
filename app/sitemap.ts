@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   });
   const launched = "2026-11-13";
+  const topicsLaunched = "2026-12-21";
   const europeLaunched = "2026-11-17";
 
   return [
@@ -22,8 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...countries.map((c) => page(`/${c.slug}`, europeLaunched, 0.8)),
     page("/blog", launched, 0.6),
     ...guides.map((g) => page(`/blog/${g.slug}`, g.updated, 0.7)),
+    page("/guides", topicsLaunched, 0.6),
     page("/faq", launched, 0.5),
     page("/about", launched, 0.4),
+    page("/author", topicsLaunched, 0.4),
     page("/contact", launched, 0.3),
     page("/disclaimer", siteConfig.legalUpdated, 0.2),
     page("/privacy-policy", siteConfig.legalUpdated, 0.2),
