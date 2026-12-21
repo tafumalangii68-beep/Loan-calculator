@@ -110,7 +110,12 @@ export default function HomePage() {
           <LoanCalculator />
         </div>
         <p className="mt-3 text-xs text-muted">
-          Starting values are examples, not current rates. Replace them with the figures from your loan offer.
+          Starting values are examples, not current rates. Replace them with the figures from your loan offer. New
+          here? Read{" "}
+          <Link href="/guides/how-to-use-the-loan-calculator" className="link">
+            how to use the loan calculator
+          </Link>
+          .
         </p>
       </Container>
 

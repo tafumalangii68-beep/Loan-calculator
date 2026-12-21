@@ -41,8 +41,9 @@ function copy(country: Country) {
 export function countryMetadata(country: Country) {
   const { where, h1Name, currency } = copy(country);
   return buildMetadata({
-    title: `${h1Name} Loan Calculator (${country.currency}): Mortgage, Car & Personal Loans`,
-    description: `Free loan calculator for ${where} in ${currency.name} (${country.currency}). Work out monthly, fortnightly or weekly repayments, total interest and an amortization schedule, and see how the ${country.aprShort} works.`,
+    // Kept short so search results show the whole title (about 60 characters).
+    title: `${h1Name} Loan & Mortgage Calculator (${country.currency})`,
+    description: `Free loan calculator for ${where} in ${currency.name} (${country.currency}): monthly or weekly repayments, total interest, an amortization schedule and the ${country.aprShort} explained.`,
     path: `/${country.slug}`,
   });
 }
@@ -79,7 +80,10 @@ export async function CountryPage({ country }: { country: Country }) {
   const title = `${h1Name} Loan Calculator`;
   const description = String(meta.description);
   const faqs = countryFaqs(country);
-  const neighbours = countries.filter((c) => c.region === country.region && c.slug !== country.slug).slice(0, 8);
+  // The next 8 countries in the region, wrapping round, so every country is linked from several others.
+  const regionList = countries.filter((c) => c.region === country.region);
+  const here = regionList.findIndex((c) => c.slug === country.slug);
+  const neighbours = [...regionList.slice(here + 1), ...regionList.slice(0, here)].slice(0, 8);
   const scenarios = countryScenarios(example.scale);
   const image = getCountryImage(country.slug, country.region);
   // Articles that list this country's calculator as related, country-specific ones first.

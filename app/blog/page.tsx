@@ -7,7 +7,7 @@ import { PageImage } from "@/components/page-image";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Loan Blog & Guides",
+  title: "Loan Blog: APR, Interest and Repayment Explained",
   description:
     "The LoanCalm blog: plain-English guides to how loans work — amortization, APR vs. interest rate, and how extra payments reduce interest — with worked examples.",
   path: "/blog",

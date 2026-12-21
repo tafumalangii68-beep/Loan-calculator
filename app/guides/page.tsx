@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Loan Calculator Guides: How to Use Each Calculator",
   description:
-    "Step-by-step guides to the LoanCalm loan calculators: what to enter, how to read the monthly payment, total interest and amortization schedule, and how to compare loan offers.",
+    "Step-by-step guides to every LoanCalm calculator: what to enter, how to read the payment, interest and schedule, and how to compare loan offers.",
   path: "/guides",
 });
 

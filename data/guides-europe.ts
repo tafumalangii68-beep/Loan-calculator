@@ -76,9 +76,9 @@ export const europeGuides: GuidePage[] = [
   {
     slug: "mortgage-in-germany-as-a-foreigner",
     title: "How to Get a Mortgage in Germany as a Foreigner",
-    metaTitle: "How to Get a Mortgage in Germany as a Foreigner (2026 Guide)",
+    metaTitle: "Mortgage in Germany as a Foreigner: 2026 Guide",
     metaDescription:
-      "Can foreigners get a mortgage in Germany? What banks ask for by residence status, how much deposit and purchase costs you need, the documents, the steps and a worked example in euros.",
+      "Can foreigners get a mortgage in Germany? What banks ask for, the deposit and purchase costs you need, the documents, the steps and a worked example.",
     intro:
       "There is no law stopping foreigners from buying property in Germany, and many expats finance a home with a German mortgage. What changes is how banks see you: your residence status, your job and how long you have lived in Germany decide how much you can borrow and how much of your own money you need. This guide explains what to expect, step by step.",
     sections: [
@@ -183,9 +183,9 @@ export const europeGuides: GuidePage[] = [
   {
     slug: "apr-names-in-europe",
     title: "APR in Europe: TAEG, TAE, RRSO and Other Local Names",
-    metaTitle: "APR Names in Europe: TAEG, TAE, RRSO, Effektiver Jahreszins",
+    metaTitle: "APR Names in Europe: TAEG, TAE, RRSO and More",
     metaDescription:
-      "Every European lender shows an annual percentage rate of charge, under a different name in each language. See the local name in 47 countries and how to use it to compare loans.",
+      "Every European lender shows an annual percentage rate of charge under a local name. See what it is called in 47 countries and how to use it to compare loans.",
     intro:
       "Lenders across the EU must show the annual percentage rate of charge (APRC) on consumer loans and mortgages, but each language has its own name for it: TAEG in France, TAE in Spain, RRSO in Poland, effektiver Jahreszins in Germany. This guide lists the local names, explains what the figure includes and how to use it with a loan calculator.",
     sections: [
@@ -237,7 +237,7 @@ export const europeGuides: GuidePage[] = [
   {
     slug: "fixed-vs-variable-rates-europe",
     title: "Fixed vs Variable Rate Loans in Europe: Euribor Explained",
-    metaTitle: "Fixed vs Variable Rate Loans in Europe: How Euribor Works",
+    metaTitle: "Fixed vs Variable Rates in Europe: Euribor Explained",
     metaDescription:
       "How variable loan rates are built from Euribor and other reference rates, how a rate change affects your repayment, and how fixed-rate habits differ across Europe.",
     intro:
@@ -303,7 +303,7 @@ export const europeGuides: GuidePage[] = [
     title: "Annuity vs Linear Repayment: Equal Payments or Equal Principal?",
     metaTitle: "Annuity vs Linear Repayment: Which Loan Costs Less?",
     metaDescription:
-      "Compare annuity loans (equal payments) with linear loans (equal principal) using a worked example, and see what each is called in the Netherlands, Norway, Finland, Poland and more.",
+      "Annuity loans (equal payments) vs linear loans (equal principal): a worked example of the cost, and what each is called across Europe.",
     intro:
       "Most loan calculators, including ours, assume an annuity: the same repayment every month. In several European countries you can also choose linear repayment, where you pay off the same amount of principal each month and the repayment falls over time. Here is how the two compare.",
     sections: [

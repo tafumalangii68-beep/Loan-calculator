@@ -73,7 +73,7 @@ export const calculatorGuides: GuidePage[] = [
     title: "How to Use the Loan Calculator",
     metaTitle: "How to Use the Loan Calculator: Step-by-Step Guide",
     metaDescription:
-      "A step-by-step guide to the LoanCalm loan calculator: what to enter for loan amount, interest rate and term, how extra payments work, and how to read the results and amortization schedule.",
+      "Step-by-step guide to the loan calculator: what to enter for amount, rate and term, how extra payments work, and how to read the results and schedule.",
     intro:
       "The loan calculator works out the monthly payment, total interest and full repayment schedule for any fixed-rate loan. This guide walks through each field, then shows how to read every number in the results.",
     sections: [
@@ -143,9 +143,9 @@ export const calculatorGuides: GuidePage[] = [
   {
     slug: "how-to-use-the-mortgage-calculator",
     title: "How to Use the Mortgage Loan Calculator",
-    metaTitle: "How to Use the Mortgage Calculator: Home Price, Down Payment and Term",
+    metaTitle: "How to Use the Mortgage Calculator (Step by Step)",
     metaDescription:
-      "How to use the LoanCalm mortgage calculator: enter the home price, down payment, rate and term, read the monthly principal and interest, and compare 15-year and 30-year mortgages.",
+      "How to use the mortgage calculator: home price, down payment, rate and term, reading the monthly payment, and comparing 15- and 30-year mortgages.",
     intro:
       "The mortgage calculator estimates the principal and interest part of a fixed-rate mortgage payment. Enter the home price and your down payment, and it works out the loan amount for you.",
     sections: [
@@ -201,9 +201,9 @@ export const calculatorGuides: GuidePage[] = [
   {
     slug: "how-to-use-the-auto-loan-calculator",
     title: "How to Use the Auto Loan Calculator",
-    metaTitle: "How to Use the Auto Loan Calculator: Price, Trade-In and Term",
+    metaTitle: "How to Use the Auto Loan Calculator (Step by Step)",
     metaDescription:
-      "How to use the LoanCalm auto loan calculator: what to include in the vehicle price, how to enter a trade-in, and how 48, 60 and 72-month car loan terms change your payment and interest.",
+      "How to use the auto loan calculator: what to include in the price, how to enter a trade-in, and how 48, 60 and 72-month terms change the cost.",
     intro:
       "The auto loan calculator estimates your monthly car payment. The two fields people most often get wrong are the vehicle price and the trade-in, so this guide starts there.",
     sections: [
@@ -251,7 +251,7 @@ export const calculatorGuides: GuidePage[] = [
   {
     slug: "how-to-use-the-personal-loan-calculator",
     title: "How to Use the Personal Loan Calculator",
-    metaTitle: "How to Use the Personal Loan Calculator: Fees and Estimated APR",
+    metaTitle: "How to Use the Personal Loan Calculator: Fees & APR",
     metaDescription:
       "How to use the LoanCalm personal loan calculator: enter the loan amount, rate, term and origination fee, and read the monthly payment, total cost and estimated APR.",
     intro:
@@ -295,9 +295,9 @@ export const calculatorGuides: GuidePage[] = [
   {
     slug: "how-to-use-the-student-loan-calculator",
     title: "How to Use the Student Loan Calculator",
-    metaTitle: "How to Use the Student Loan Calculator: Balance, Term and Extra Payments",
+    metaTitle: "How to Use the Student Loan Calculator (Step by Step)",
     metaDescription:
-      "How to use the LoanCalm student loan calculator: which balance to enter, how the 10-year standard term works, and how extra payments shorten repayment and cut interest.",
+      "How to use the student loan calculator: which balance to enter, the 10-year standard term, and how extra payments cut interest and time.",
     intro:
       "The student loan calculator estimates a fixed monthly payment for a student loan, like a standard repayment plan. Here is what to enter and what the result does and does not cover.",
     sections: [
@@ -338,7 +338,7 @@ export const calculatorGuides: GuidePage[] = [
     title: "How to Compare Loan Offers With a Loan Calculator",
     metaTitle: "How to Compare Loan Offers With a Loan Calculator",
     metaDescription:
-      "A simple method for comparing loan offers with a calculator: use the same amount and term, compare the APR and total cost, not just the monthly payment, with a worked example.",
+      "How to compare loan offers with a calculator: same amount and term, then compare APR and total cost, not just the monthly payment. With a worked example.",
     intro:
       "A calculator makes loan offers easy to compare, as long as you compare them the same way. This guide shows a simple method and a worked example with three offers.",
     sections: [
@@ -389,6 +389,11 @@ export const calculatorGuides: GuidePage[] = [
     updated: "2026-12-21",
   },
 ];
+
+/** The step-by-step guide for a calculator page ("/" for the main loan calculator). */
+export function guideForCalculator(path: string) {
+  return calculatorGuides.find((guide) => guide.relatedCalculators[0] === path);
+}
 
 export function getCalculatorGuide(slug: string) {
   return calculatorGuides.find((guide) => guide.slug === slug);

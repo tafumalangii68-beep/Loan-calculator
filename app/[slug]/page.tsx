@@ -10,6 +10,7 @@ import { LoanCategoryCards } from "@/components/loan-category-cards";
 import { ScenarioTable } from "@/components/scenario-table";
 import { JsonLd } from "@/components/json-ld";
 import { getLoanType, loanTypes } from "@/data/loan-types";
+import { guideForCalculator } from "@/data/calculator-guides";
 import { countries, getCountry } from "@/data/countries";
 import { CountryPage, countryMetadata } from "@/components/country-page";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
@@ -47,6 +48,7 @@ export default async function LoanTypePage({ params }: PageProps<"/[slug]">) {
   if (!page) notFound();
 
   const path = `/${page.slug}`;
+  const howTo = guideForCalculator(path);
 
   return (
     <>
@@ -70,6 +72,16 @@ export default async function LoanTypePage({ params }: PageProps<"/[slug]">) {
         </div>
         <p className="mt-3 text-xs text-muted">
           The starting values are examples only, not current rates. Replace them with your own figures.
+          {howTo && (
+            <>
+              {" "}
+              New to this calculator? Read{" "}
+              <Link href={`/guides/${howTo.slug}`} className="link">
+                {howTo.title.toLowerCase()}
+              </Link>
+              .
+            </>
+          )}
         </p>
       </Container>
 
