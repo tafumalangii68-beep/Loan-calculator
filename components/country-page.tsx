@@ -151,7 +151,7 @@ export async function CountryPage({ country }: { country: Country }) {
               />
             )}
           </div>
-          <aside aria-labelledby="at-a-glance" className="rounded-3xl border border-line bg-white p-6">
+          <aside aria-labelledby="at-a-glance" className="rounded-3xl border border-line bg-surface p-6">
             <div className="flex items-center gap-3">
               <Flag code={country.code} className="h-9 w-auto" />
               <h2 id="at-a-glance" className="font-serif text-xl font-semibold text-ink">
@@ -223,7 +223,7 @@ export async function CountryPage({ country }: { country: Country }) {
 
           <section aria-labelledby="key-terms">
             <h2 id="key-terms">Key loan terms in {where}</h2>
-            <dl className="not-prose mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+            <dl className="not-prose mt-4 divide-y divide-line rounded-2xl border border-line bg-surface">
               {country.terms.map((t) => (
                 <div key={t.term} className="px-5 py-4">
                   <dt className="font-semibold text-ink">{t.term}</dt>

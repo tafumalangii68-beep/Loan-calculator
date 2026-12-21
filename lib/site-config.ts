@@ -49,17 +49,49 @@ export interface NavLink {
   label: string;
   /** Longer label for the mobile menu, where there is room */
   mobileLabel?: string;
+  /** One-line summary shown under the label in dropdown menus */
+  description?: string;
 }
 
+/** Links in the header's "Calculators" dropdown, desktop and mobile. */
+export const calculatorNav: NavLink[] = [
+  {
+    href: "/mortgage-loan-calculator",
+    label: "Mortgage loan calculator",
+    description: "Monthly home loan payment, total interest and amortization",
+  },
+  {
+    href: "/auto-loan-calculator",
+    label: "Auto loan calculator",
+    description: "Car loan payment by term, rate and loan amount",
+  },
+  {
+    href: "/personal-loan-calculator",
+    label: "Personal loan calculator",
+    description: "Fixed monthly payment and total cost of a personal loan",
+  },
+  {
+    href: "/student-loan-calculator",
+    label: "Student loan calculator",
+    description: "Student loan repayment and the effect of extra payments",
+  },
+  {
+    href: "/countries",
+    label: "Loan calculators by country",
+    description: "Loan and mortgage calculators for 47 European countries",
+  },
+];
+
+/**
+ * Header menu, in order. The `/calculators` entry has no page of its own: it is
+ * the "Calculators" dropdown built from `calculatorNav`.
+ */
 export const mainNav: NavLink[] = [
-  { href: "/mortgage-loan-calculator", label: "Mortgage", mobileLabel: "Mortgage loan calculator" },
-  { href: "/auto-loan-calculator", label: "Auto", mobileLabel: "Auto loan calculator" },
-  { href: "/personal-loan-calculator", label: "Personal", mobileLabel: "Personal loan calculator" },
-  { href: "/student-loan-calculator", label: "Student", mobileLabel: "Student loan calculator" },
-  { href: "/countries", label: "Europe", mobileLabel: "Loan calculators by country" },
+  { href: "/", label: "Home" },
+  { href: "/calculators", label: "Calculators" },
   { href: "/blog", label: "Blog", mobileLabel: "Blog: all articles" },
-  { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact", mobileLabel: "Contact us" },
 ];
 

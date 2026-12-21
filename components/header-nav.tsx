@@ -8,32 +8,37 @@ import { navLinkClass } from "./nav-styles";
 
 /**
  * Desktop header menu: links in a rounded pill, with the current section
- * highlighted. The Blog item is a server-rendered dropdown passed in as a slot.
+ * highlighted. The Calculators and Blog items are server-rendered dropdowns
+ * passed in as slots.
  */
 export function HeaderNav({
   links,
+  calculatorsMenu,
   blogMenu,
-  countryPaths,
+  calculatorPaths,
 }: {
   links: NavLink[];
+  calculatorsMenu: ReactNode;
   blogMenu: ReactNode;
-  /** Country page paths (/uk, /de, …), which belong to the Europe section */
-  countryPaths: string[];
+  /** Paths that belong to the Calculators section (calculators, /countries, country pages) */
+  calculatorPaths: string[];
 }) {
   const pathname = usePathname() ?? "/";
   const isActive = (href: string) =>
-    pathname === href ||
-    pathname.startsWith(`${href}/`) ||
-    (href === "/countries" && countryPaths.includes(pathname));
+    href === "/calculators"
+      ? calculatorPaths.includes(pathname)
+      : pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
     <nav aria-label="Main" className="hidden lg:block">
-      <ul className="flex items-center gap-0.5 rounded-full border border-line bg-white/80 p-1 shadow-[0_1px_2px_rgba(37,37,34,0.05)]">
+      <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 shadow-[0_1px_2px_rgba(37,37,34,0.05)]">
         {links.map((link) => {
           const active = isActive(link.href);
           return (
             <li key={link.href} data-active={active} className="group/item">
-              {link.href === "/blog" ? (
+              {link.href === "/calculators" ? (
+                calculatorsMenu
+              ) : link.href === "/blog" ? (
                 blogMenu
               ) : (
                 <Link href={link.href} aria-current={active ? "page" : undefined} className={navLinkClass}>

@@ -23,7 +23,7 @@ export function ScenarioTable({
   const showExtra = scenarios.some((s) => s.extraMonthly);
 
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-white" tabIndex={0} aria-label={`${caption}, scrollable table`}>
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-surface" tabIndex={0} aria-label={`${caption}, scrollable table`}>
       <table className="w-full min-w-[36rem] text-sm tabular-nums">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-paper text-left text-xs text-muted">

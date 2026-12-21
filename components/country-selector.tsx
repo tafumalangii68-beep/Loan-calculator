@@ -131,7 +131,7 @@ export function CountrySelector({
           onClick={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
-          className="h-13 w-full rounded-2xl border border-line-strong bg-white pr-12 pl-11 text-base text-ink shadow-[0_1px_2px_rgba(37,37,34,0.04)] placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 focus:outline-none"
+          className="h-13 w-full rounded-2xl border border-line-strong bg-surface pr-12 pl-11 text-base text-ink shadow-[0_1px_2px_rgba(37,37,34,0.04)] placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 focus:outline-none"
         />
         <button
           type="button"
@@ -158,7 +158,7 @@ export function CountrySelector({
         role="listbox"
         aria-label="European countries"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-auto rounded-2xl border border-line bg-white p-1.5 shadow-lg"
+        className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-auto rounded-2xl border border-line bg-surface p-1.5 shadow-lg"
       >
         {results.length === 0 ? (
           <li className="px-3 py-3 text-sm text-muted">No European country matches “{query}”.</li>

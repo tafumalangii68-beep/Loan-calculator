@@ -127,7 +127,7 @@ export function LoanCalculator({
   });
 
   return (
-    <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(37,37,34,0.04)] sm:p-8">
+    <div className="rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(37,37,34,0.04)] sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
         <form ref={formRef} onSubmit={handleSubmit} noValidate aria-label="Loan details" className="space-y-5">
           {visibleErrorCount > 0 && (
@@ -182,7 +182,7 @@ export function LoanCalculator({
                   <label
                     key={unit}
                     className={`flex cursor-pointer items-center rounded-lg px-3 text-sm font-medium capitalize transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
-                      values.termUnit === unit ? "bg-accent text-white" : "text-muted hover:text-ink"
+                      values.termUnit === unit ? "bg-accent text-on-accent" : "text-muted hover:text-ink"
                     }`}
                   >
                     <input
@@ -307,7 +307,7 @@ export function LoanCalculator({
 
 function inputClass(invalid: boolean) {
   return [
-    "h-12 w-full min-w-0 rounded-xl border bg-white px-3.5 text-base text-ink tabular-nums",
+    "h-12 w-full min-w-0 rounded-xl border bg-surface px-3.5 text-base text-ink tabular-nums",
     "focus:outline-none focus:ring-2",
     invalid ? "border-danger focus:ring-danger/30" : "border-line-strong focus:border-accent focus:ring-accent/25",
   ].join(" ");

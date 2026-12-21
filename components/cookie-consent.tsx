@@ -63,7 +63,7 @@ export function CookieConsent() {
       {needsChoice && (
         <section
           aria-labelledby="cookie-banner-title"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-white p-5 shadow-lg sm:inset-x-6 sm:bottom-6"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-5 shadow-lg sm:inset-x-6 sm:bottom-6"
         >
           <h2 id="cookie-banner-title" className="text-sm font-semibold text-ink">
             Cookies and browser storage
@@ -93,7 +93,7 @@ export function CookieConsent() {
       <dialog
         ref={dialogRef}
         aria-labelledby="cookie-settings-title"
-        className="m-auto w-[min(100%-2rem,32rem)] rounded-2xl border border-line bg-white p-0 text-ink shadow-xl backdrop:bg-ink/40"
+        className="m-auto w-[min(100%-2rem,32rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/40"
       >
         <form
           method="dialog"

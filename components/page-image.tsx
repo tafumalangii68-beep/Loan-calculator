@@ -23,7 +23,7 @@ export function PageImage({
       height={IMAGE_HEIGHT}
       sizes={sizes}
       priority={priority}
-      className={`h-auto w-full rounded-3xl border border-line bg-white ${className}`}
+      className={`h-auto w-full rounded-3xl border border-line bg-surface ${className}`}
     />
   );
 }

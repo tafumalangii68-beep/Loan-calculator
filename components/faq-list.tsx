@@ -3,7 +3,7 @@ import type { Faq } from "@/types/content";
 /** Accessible FAQ using native <details>, so it works without JavaScript. */
 export function FaqList({ items }: { items: Faq[] }) {
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+    <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
       {items.map((item) => (
         <details key={item.question} className="group px-5 py-4">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-medium text-ink">

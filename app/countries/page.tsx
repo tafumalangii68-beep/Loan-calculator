@@ -51,7 +51,7 @@ export default function CountriesPage() {
             format, explains how loans are quoted there and lets you calculate mortgage, personal, car, student and
             business loan repayments.
           </p>
-          <div className="mt-6 max-w-xl rounded-3xl border border-line bg-white p-5 sm:p-6">
+          <div className="mt-6 max-w-xl rounded-3xl border border-line bg-surface p-5 sm:p-6">
             <CountrySelector countries={selectorCountries()} />
           </div>
         </div>

@@ -30,7 +30,7 @@ export function GuideCards({
           <li key={guide.slug}>
             <Link
               href={href}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-accent/50"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-accent/50"
             >
               {image && (
                 <Image

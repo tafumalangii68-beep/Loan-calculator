@@ -38,7 +38,7 @@ export default function AboutPage() {
       highlights={
         <ul className="grid gap-4 sm:grid-cols-3">
           {highlights.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-2xl border border-line bg-white p-6">
+            <li key={title} className="rounded-2xl border border-line bg-surface p-6">
               <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
                 <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
               </span>

@@ -21,7 +21,7 @@ const helpTopics = [
   "Other related inquiries",
 ];
 
-const card = "rounded-3xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(37,37,34,0.04)] sm:p-8";
+const card = "rounded-3xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgba(37,37,34,0.04)] sm:p-8";
 
 export default function ContactPage() {
   const email = siteConfig.contactEmail;
@@ -84,7 +84,7 @@ export default function ContactPage() {
           {email && (
             <section
               aria-labelledby="contact-details"
-              className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-accent-soft/70 to-white p-6 sm:p-8"
+              className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-accent-soft/70 to-surface p-6 sm:p-8"
             >
               <div
                 aria-hidden="true"
@@ -92,7 +92,7 @@ export default function ContactPage() {
               />
               <div className="relative">
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-white">
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-on-accent">
                     <Mail aria-hidden="true" className="size-6" />
                   </span>
                   <h2 id="contact-details" className="font-serif text-2xl font-semibold tracking-tight text-ink">
@@ -139,7 +139,7 @@ export default function ContactPage() {
       {/* Before you write */}
       <section
         aria-labelledby="before-you-write"
-        className="mt-12 grid items-center gap-6 rounded-3xl border border-line bg-white/70 p-6 sm:p-8 md:grid-cols-[auto_1px_minmax(0,1fr)] md:gap-10"
+        className="mt-12 grid items-center gap-6 rounded-3xl border border-line bg-surface/70 p-6 sm:p-8 md:grid-cols-[auto_1px_minmax(0,1fr)] md:gap-10"
       >
         <ClipboardIllustration className="mx-auto h-36 w-auto md:h-40" />
         <div aria-hidden="true" className="hidden h-32 w-px bg-line-strong md:block" />

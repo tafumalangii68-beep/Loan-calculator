@@ -26,7 +26,7 @@ export function BlogMenu({ label }: { label: string }) {
       </Link>
       <div className="invisible absolute top-full left-1/2 z-40 w-[34rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
         {/* The header is sticky, so cap the panel at the viewport height and let it scroll inside. */}
-        <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-3 shadow-lg">
+        <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-3 shadow-lg">
           <p className="px-2 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted uppercase">Latest articles</p>
           <ul>
             {latest.map((guide) => {

@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
+/* `dark:` follows the header's theme toggle (data-theme on <html>), not just the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-paper: #faf8f5;
+  /* Cards, panels and inputs that sit on the page background */
+  --color-surface: #ffffff;
+  /* Text and icons on a solid accent background */
+  --color-on-accent: #ffffff;
   --color-ink: #252522;
   --color-muted: #68645e;
   --color-line: #e5dfd6;
@@ -19,6 +26,32 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+/*
+ * Dark theme: the same tokens with dark values, so every component follows
+ * without its own dark: classes. The accent turns light green, so text on it
+ * (on-accent) turns dark.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #141613;
+  --color-surface: #1d201c;
+  --color-on-accent: #0f1a13;
+  --color-ink: #ecebe6;
+  --color-muted: #a9a59d;
+  --color-line: #2f332e;
+  --color-line-strong: #454a43;
+  --color-accent: #6cc093;
+  --color-accent-strong: #93d6b0;
+  --color-accent-soft: #1f3328;
+  --color-sage: #6f9a78;
+  --color-beige: #252923;
+  --color-clay: #9c8a62;
+  --color-danger: #ee8b77;
+  --color-danger-soft: #3a201b;
+  --color-warn: #e6bb6a;
+  --color-warn-soft: #352a14;
 }
 
 @layer base {
@@ -62,10 +95,10 @@
     @apply font-medium text-accent-strong underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
   }
   .btn-primary {
-    @apply inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-accent-strong;
+    @apply inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong;
   }
   .btn-secondary {
-    @apply inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper;
+    @apply inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper;
   }
   .btn-ghost {
     @apply inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium text-accent-strong underline-offset-2 hover:underline;

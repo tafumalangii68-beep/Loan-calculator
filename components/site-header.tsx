@@ -1,13 +1,25 @@
 import Link from "next/link";
-import { mainNav, siteConfig } from "@/lib/site-config";
+import { calculatorNav, mainNav, siteConfig } from "@/lib/site-config";
 import { buildSearchIndex } from "@/lib/search-index";
 import { guides } from "@/data/guides";
 import { countries } from "@/data/countries";
+import { loanTypes } from "@/data/loan-types";
 import { BlogMenu } from "./blog-menu";
+import { CalculatorsMenu } from "./calculators-menu";
 import { HeaderNav } from "./header-nav";
 import { MobileNav } from "./mobile-nav";
 import { Logo } from "./logo";
 import { SiteSearch } from "./site-search";
+import { ThemeToggle } from "./theme-toggle";
+
+const labelFor = (href: string, fallback: string) => mainNav.find((l) => l.href === href)?.label ?? fallback;
+
+/** Pages that highlight "Calculators" in the header */
+const calculatorPaths = [
+  ...loanTypes.map((p) => `/${p.slug}`),
+  "/countries",
+  ...countries.map((c) => `/${c.slug}`),
+];
 
 export function SiteHeader() {
   const searchIndex = buildSearchIndex();
@@ -21,14 +33,17 @@ export function SiteHeader() {
 
         <HeaderNav
           links={mainNav}
-          blogMenu={<BlogMenu label={mainNav.find((l) => l.href === "/blog")?.label ?? "Blog"} />}
-          countryPaths={countries.map((c) => `/${c.slug}`)}
+          calculatorsMenu={<CalculatorsMenu label={labelFor("/calculators", "Calculators")} />}
+          blogMenu={<BlogMenu label={labelFor("/blog", "Blog")} />}
+          calculatorPaths={calculatorPaths}
         />
 
         <div className="flex items-center gap-1.5">
           <SiteSearch index={searchIndex} />
+          <ThemeToggle />
           <MobileNav
             links={mainNav}
+            calculators={calculatorNav}
             blogPosts={guides.map((g) => ({ href: `/blog/${g.slug}`, label: g.title }))}
           />
         </div>

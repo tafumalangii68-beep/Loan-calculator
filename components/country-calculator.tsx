@@ -70,8 +70,8 @@ export function CountryCalculator({ config }: { config: CountryCalculatorConfig 
               onClick={() => setKind(k)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${
                 selected
-                  ? "border-accent bg-accent text-white"
-                  : "border-line-strong bg-white text-ink hover:border-accent/50 hover:text-accent"
+                  ? "border-accent bg-accent text-on-accent"
+                  : "border-line-strong bg-surface text-ink hover:border-accent/50 hover:text-accent"
               }`}
             >
               <Icon aria-hidden="true" className="size-4" />

@@ -237,7 +237,7 @@ function a11y(id: string, error?: string) {
 
 function inputClass(invalid: boolean) {
   return [
-    "h-12 w-full min-w-0 rounded-xl border bg-white pl-11 pr-3.5 text-base text-ink placeholder:text-muted",
+    "h-12 w-full min-w-0 rounded-xl border bg-surface pl-11 pr-3.5 text-base text-ink placeholder:text-muted",
     "focus:outline-none focus:ring-2",
     invalid ? "border-danger focus:ring-danger/30" : "border-line-strong focus:border-accent focus:ring-accent/25",
   ].join(" ");

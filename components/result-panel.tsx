@@ -88,7 +88,7 @@ export function ResultPanel({
       </dl>
 
       {hasExtra && result.interestSaved > 0 && (
-        <p className="mt-4 rounded-2xl border border-accent/20 bg-white p-4 text-sm leading-relaxed text-ink">
+        <p className="mt-4 rounded-2xl border border-accent/20 bg-surface p-4 text-sm leading-relaxed text-ink">
           Paying {formatCurrency(input.extraMonthly)} extra each {unit} saves about{" "}
           <strong>{formatCurrency(result.interestSaved)}</strong> in interest and pays the loan off{" "}
           <strong>{formatPeriods(result.monthsSaved, ppy)}</strong> sooner, if your lender applies extra payments to
@@ -151,7 +151,7 @@ export function ResultPanel({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-white p-4">
+    <div className="bg-surface p-4">
       <dt className="text-xs text-muted">{label}</dt>
       <dd className="mt-1 text-base font-semibold break-words text-ink tabular-nums">{value}</dd>
     </div>

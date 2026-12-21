@@ -45,7 +45,7 @@ export function LoanCategoryCards({ exclude, headingLevel = "h3" }: { exclude?: 
           <li key={href}>
             <Link
               href={href}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-accent/40 hover:bg-accent-soft/40"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-accent/40 hover:bg-accent-soft/40"
             >
               {image && (
                 <Image

@@ -16,7 +16,8 @@ export function Logo({ className = "h-11 sm:h-12" }: { className?: string }) {
       height={144}
       priority
       unoptimized
-      className={`w-auto ${className}`}
+      // The wordmark is dark green, so in dark mode it sits on a light chip.
+      className={`w-auto dark:rounded-xl dark:bg-[#faf8f5] dark:px-2 dark:py-1 ${className}`}
       title={`${siteConfig.name} — ${siteConfig.tagline}`}
     />
   );

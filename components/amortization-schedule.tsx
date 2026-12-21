@@ -38,7 +38,7 @@ export function AmortizationSchedule({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+          className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
         >
           <TableProperties aria-hidden="true" className="size-4 text-accent" />
           {open ? "Hide amortization schedule" : "View amortization schedule"}
@@ -53,7 +53,7 @@ export function AmortizationSchedule({
                 aria-pressed={view === option}
                 onClick={() => setView(option)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
-                  view === option ? "bg-accent text-white" : "text-muted hover:text-ink"
+                  view === option ? "bg-accent text-on-accent" : "text-muted hover:text-ink"
                 }`}
               >
                 {viewLabel(option)}
@@ -93,7 +93,7 @@ export function AmortizationSchedule({
                   <th scope="col" className={th}>Remaining balance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line bg-white">
+              <tbody className="divide-y divide-line bg-surface">
                 {view === "monthly"
                   ? result.schedule.map((row) => (
                       <tr key={row.period}>

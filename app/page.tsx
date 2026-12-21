@@ -75,7 +75,7 @@ export default function HomePage() {
               </a>
               <a
                 href="#how-it-works"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-white px-6 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-surface px-6 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
               >
                 How it works
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -141,7 +141,7 @@ export default function HomePage() {
             />
             <Link
               href="/countries"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
             >
               View All Countries
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -172,8 +172,8 @@ export default function HomePage() {
                 d: "Try a shorter term or an extra monthly payment, then open the amortization schedule to see every payment.",
               },
             ].map((step, i) => (
-              <li key={step.t} className="rounded-2xl bg-white p-6">
-                <span className="flex size-9 items-center justify-center rounded-full bg-accent font-serif text-lg font-semibold text-white">
+              <li key={step.t} className="rounded-2xl bg-surface p-6">
+                <span className="flex size-9 items-center justify-center rounded-full bg-accent font-serif text-lg font-semibold text-on-accent">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-ink">{step.t}</h3>
@@ -211,7 +211,7 @@ export default function HomePage() {
                 d: "Compare terms, rates and extra payments side by side, with a full schedule for each option.",
               },
             ].map(({ icon: Icon, t, d }) => (
-              <li key={t} className="flex gap-4 rounded-2xl border border-line bg-white p-6">
+              <li key={t} className="flex gap-4 rounded-2xl border border-line bg-surface p-6">
                 <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-accent" strokeWidth={1.75} />
                 <div>
                   <h3 className="font-semibold text-ink">{t}</h3>
@@ -273,7 +273,7 @@ export default function HomePage() {
           <SectionHeading id="guide" eyebrow="Loan calculation guide" title="How the monthly payment is calculated" />
           <div className="prose-content mt-6">
             <p>LoanCalm uses the standard formula for a fixed-rate loan with monthly payments:</p>
-            <p className="rounded-2xl border border-line bg-white px-5 py-5 text-center font-serif text-xl text-ink">
+            <p className="rounded-2xl border border-line bg-surface px-5 py-5 text-center font-serif text-xl text-ink">
               Payment = P × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)
             </p>
             <h3>Step by step, for $25,000 at 7.5% over 5 years</h3>
@@ -346,13 +346,13 @@ export default function HomePage() {
       <Container className="mt-20">
         <section
           aria-labelledby="cta"
-          className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent px-6 py-10 text-white sm:px-10 md:flex-row md:items-center"
+          className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent px-6 py-10 text-on-accent sm:px-10 md:flex-row md:items-center"
         >
           <div className="max-w-xl">
             <h2 id="cta" className="font-serif text-3xl font-semibold tracking-tight">
               Plan your next loan with confidence
             </h2>
-            <p className="mt-2 leading-relaxed text-white/80">
+            <p className="mt-2 leading-relaxed text-on-accent/80">
               Run each offer through the calculator with the same amount and term, then compare the APR and the total
               cost — not just the monthly payment.
             </p>
@@ -360,14 +360,14 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#calculator"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-accent transition-colors hover:bg-accent-soft"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-surface px-6 text-sm font-semibold text-accent transition-colors hover:bg-accent-soft"
             >
               Calculate my loan
               <ArrowRight aria-hidden="true" className="size-4" />
             </a>
             <Link
               href="/blog"
-              className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center rounded-full border border-on-accent/40 px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-on-accent/10"
             >
               Read the blog
             </Link>

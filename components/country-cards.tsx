@@ -12,7 +12,7 @@ export function CountryCards({ items, headingLevel = "h3" }: { items: Country[];
         <li key={country.slug}>
           <Link
             href={`/${country.slug}`}
-            className="group flex h-full items-center gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-accent/40 hover:bg-accent-soft/40"
+            className="group flex h-full items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent/40 hover:bg-accent-soft/40"
           >
             <Flag code={country.code} className="h-8 w-auto" />
             <span className="min-w-0 flex-1">

@@ -31,7 +31,7 @@ export default function CookiePolicyPage() {
 
       <section aria-labelledby="categories">
         <h2 id="categories">Categories</h2>
-        <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-white" tabIndex={0} aria-label="Storage categories, scrollable table">
+        <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line bg-surface" tabIndex={0} aria-label="Storage categories, scrollable table">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <thead className="bg-paper text-xs text-muted">
               <tr>
