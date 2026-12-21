@@ -3,26 +3,28 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { guides } from "@/data/guides";
 import { getPageImage, IMAGE_HEIGHT, IMAGE_WIDTH } from "@/lib/images";
+import { DropdownShell } from "./dropdown-shell";
 import { navLinkClass } from "./nav-styles";
 
 /**
  * "Blog" item for the desktop header. The link itself goes to the blog index;
- * the panel of posts opens on hover and on keyboard focus, with no JavaScript.
+ * the panel of posts opens on hover and on keyboard focus, and closes once a
+ * link in it is clicked (see DropdownShell).
  */
 // Newest first; the full list is one click away on the blog page.
 const latest = [...guides].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 4);
 
 export function BlogMenu({ label }: { label: string }) {
   return (
-    <div className="group relative">
+    <DropdownShell>
       <Link
         href="/guides"
         className={navLinkClass}
       >
         {label}
-        <ChevronDown aria-hidden="true" className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+        <ChevronDown aria-hidden="true" className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-closed:rotate-0!" />
       </Link>
-      <div className="invisible absolute top-full left-1/2 z-40 w-[34rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+      <div className="invisible absolute top-full left-1/2 z-40 w-[34rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
         {/* The header is sticky, so cap the panel at the viewport height and let it scroll inside. */}
         <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-3 shadow-lg">
           <p className="px-2 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted uppercase">Latest articles</p>
@@ -62,6 +64,6 @@ export function BlogMenu({ label }: { label: string }) {
           </Link>
         </div>
       </div>
-    </div>
+    </DropdownShell>
   );
 }
