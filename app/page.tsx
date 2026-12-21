@@ -37,7 +37,7 @@ function SectionHeading({ id, eyebrow, title, intro }: { id: string; eyebrow?: s
   return (
     <div className="max-w-2xl">
       {eyebrow && <p className="text-sm font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>}
-      <h2 id={id} className="mt-2 scroll-mt-24 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.25rem]">
+      <h2 id={id} className="mt-2 scroll-mt-24 lg:scroll-mt-32 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.25rem]">
         {title}
       </h2>
       {intro && <p className="mt-3 text-lg leading-relaxed text-muted">{intro}</p>}
@@ -106,7 +106,7 @@ export default function HomePage() {
 
       {/* Calculator */}
       <Container className="mt-10 sm:mt-14">
-        <div id="calculator" className="scroll-mt-24">
+        <div id="calculator" className="scroll-mt-24 lg:scroll-mt-32">
           <LoanCalculator />
         </div>
         <p className="mt-3 text-xs text-muted">

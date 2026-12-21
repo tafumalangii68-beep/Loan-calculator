@@ -5,7 +5,7 @@ import { ChevronDown, UserRound } from "lucide-react";
 import type { Author } from "@/data/authors";
 import { AuthorDialog, AuthorPortrait } from "./author-profile";
 import { DropdownShell } from "./dropdown-shell";
-import { navLinkClass } from "./nav-styles";
+import { navIconClass, navLinkClass } from "./nav-styles";
 
 /**
  * "Author" item for the desktop header. Hovering (or focusing) it shows a short
@@ -25,6 +25,7 @@ export function AuthorMenu({ author, label }: { author: Author; label: string })
           onClick={() => setOpen(true)}
           className={navLinkClass}
         >
+          <UserRound aria-hidden="true" className={navIconClass} strokeWidth={2} />
           {label}
           <ChevronDown
             aria-hidden="true"

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { headerIconButtonClass } from "./nav-styles";
 
 type Theme = "light" | "dark";
 
@@ -33,7 +34,7 @@ export function ThemeToggle() {
         }
         listeners.forEach((l) => l());
       }}
-      className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-beige"
+      className={headerIconButtonClass}
     >
       {theme === "dark" ? (
         <Sun aria-hidden="true" className="size-5" />

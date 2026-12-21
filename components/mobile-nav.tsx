@@ -6,6 +6,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import type { NavLink } from "@/lib/site-config";
 import type { Author } from "@/data/authors";
 import { AuthorDialog } from "./author-profile";
+import { headerIconButtonClass } from "./nav-styles";
 
 export function MobileNav({
   links,
@@ -34,7 +35,7 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink"
+        className={headerIconButtonClass}
       >
         {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>

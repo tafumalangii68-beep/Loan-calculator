@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { Calculator, ChevronDown } from "lucide-react";
 import { calculatorNav } from "@/lib/site-config";
 import { DropdownShell } from "./dropdown-shell";
-import { navLinkClass } from "./nav-styles";
+import { navIconClass, navLinkClass } from "./nav-styles";
 
 /**
  * "Calculators" item for the desktop header: a button that opens a panel of
@@ -12,6 +12,7 @@ export function CalculatorsMenu({ label }: { label: string }) {
   return (
     <DropdownShell>
       <button type="button" aria-haspopup="true" className={`${navLinkClass} cursor-default`}>
+        <Calculator aria-hidden="true" className={navIconClass} strokeWidth={2} />
         {label}
         <ChevronDown
           aria-hidden="true"
@@ -19,7 +20,7 @@ export function CalculatorsMenu({ label }: { label: string }) {
         />
       </button>
       <div className="invisible absolute top-full left-1/2 z-40 w-[26rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
-        <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-3 shadow-lg">
+        <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-3 shadow-lg">
           <p className="px-2 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted uppercase">Loan calculators</p>
           <ul>
             {calculatorNav.map((link) => (

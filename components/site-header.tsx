@@ -24,9 +24,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl lg:h-[110px] items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="rounded-md" aria-label={`${siteConfig.name} — home`}>
-          <Logo />
+          <Logo className="h-11 sm:h-12 lg:h-14" />
         </Link>
 
         <HeaderNav
@@ -38,7 +38,7 @@ export function SiteHeader() {
           calculatorPaths={calculatorPaths}
         />
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <SiteSearch index={searchIndex} />
           <ThemeToggle />
           <MobileNav links={mainNav} calculators={calculatorNav} author={emmaCarter} />

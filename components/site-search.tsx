@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { searchEntries, type SearchEntry } from "@/lib/search-index";
+import { headerIconButtonClass } from "./nav-styles";
 
 const SUGGESTIONS = ["mortgage", "APR", "extra payment", "student loan", "amortization"];
 
@@ -51,7 +52,7 @@ export function SiteSearch({ index }: { index: SearchEntry[] }) {
       <button
         type="button"
         onClick={open}
-        className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-beige"
+        className={headerIconButtonClass}
       >
         <Search aria-hidden="true" className="size-5" />
         <span className="sr-only">Search the site</span>
