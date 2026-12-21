@@ -80,13 +80,6 @@ export function buildSearchIndex(): SearchEntry[] {
       keywords: "guides how to use help",
     },
     { title: "About LoanCalm", href: "/about", summary: "Who we are and how the calculators work.", kind: "Page" },
-    {
-      title: "Author: LoanCalm Editorial Team",
-      href: "/author",
-      summary: "Who writes our guides and how we check them.",
-      kind: "Page",
-      keywords: "writer editorial team corrections sources",
-    },
     { title: "Contact us", href: "/contact", summary: "Questions, corrections and feedback.", kind: "Page", keywords: "email" },
     { title: "Privacy policy", href: "/privacy-policy", summary: "How we handle information.", kind: "Page", keywords: "data" },
     { title: "Terms and conditions", href: "/terms-and-conditions", summary: "Terms of use.", kind: "Page" },

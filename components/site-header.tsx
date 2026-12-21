@@ -3,6 +3,8 @@ import { calculatorNav, mainNav, siteConfig } from "@/lib/site-config";
 import { buildSearchIndex } from "@/lib/search-index";
 import { countries } from "@/data/countries";
 import { loanTypes } from "@/data/loan-types";
+import { emmaCarter } from "@/data/authors";
+import { AuthorMenu } from "./author-menu";
 import { CalculatorsMenu } from "./calculators-menu";
 import { HeaderNav } from "./header-nav";
 import { MobileNav } from "./mobile-nav";
@@ -32,13 +34,14 @@ export function SiteHeader() {
           calculatorsMenu={
             <CalculatorsMenu label={mainNav.find((l) => l.href === "/calculators")?.label ?? "Calculators"} />
           }
+          authorMenu={<AuthorMenu author={emmaCarter} label={mainNav.find((l) => l.href === "#author")?.label ?? "Author"} />}
           calculatorPaths={calculatorPaths}
         />
 
         <div className="flex items-center gap-1.5">
           <SiteSearch index={searchIndex} />
           <ThemeToggle />
-          <MobileNav links={mainNav} calculators={calculatorNav} />
+          <MobileNav links={mainNav} calculators={calculatorNav} author={emmaCarter} />
         </div>
       </div>
     </header>

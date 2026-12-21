@@ -52,7 +52,7 @@ export default async function CalculatorGuidePage({ params }: PageProps<"/guides
           dateModified: guide.updated,
           mainEntityOfPage: absoluteUrl(path),
           inLanguage: siteConfig.language,
-          author: { "@type": "Organization", name: siteConfig.name, url: absoluteUrl("/author") },
+          author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
           publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
         }}
       />
@@ -68,11 +68,7 @@ export default async function CalculatorGuidePage({ params }: PageProps<"/guides
           <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{guide.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{guide.intro}</p>
           <p className="mt-4 text-sm text-muted">
-            By the{" "}
-            <Link href="/author" className="link">
-              {siteConfig.name} team
-            </Link>{" "}
-            · Updated <time dateTime={guide.updated}>{dateFormat.format(new Date(guide.updated))}</time>
+            By the {siteConfig.name} team · Updated <time dateTime={guide.updated}>{dateFormat.format(new Date(guide.updated))}</time>
           </p>
         </header>
         <Article>

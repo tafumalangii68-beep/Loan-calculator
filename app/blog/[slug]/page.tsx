@@ -80,11 +80,7 @@ export default async function GuidePage({ params }: PageProps<"/blog/[slug]">) {
           <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{guide.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{guide.intro}</p>
           <p className="mt-4 text-sm text-muted">
-            By the{" "}
-            <Link href="/author" className="link">
-              {siteConfig.name} team
-            </Link>{" "}
-            · Updated <time dateTime={guide.updated}>{dateFormat.format(new Date(guide.updated))}</time>
+            By the {siteConfig.name} team · Updated <time dateTime={guide.updated}>{dateFormat.format(new Date(guide.updated))}</time>
           </p>
           <PageImage path={path} priority className="mt-8" />
         </header>

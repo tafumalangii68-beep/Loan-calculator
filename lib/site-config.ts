@@ -78,8 +78,9 @@ export const calculatorNav: NavLink[] = [
 ];
 
 /**
- * Header menu, in order. The `/calculators` entry has no page of its own: it is
- * the "Calculators" dropdown built from `calculatorNav`.
+ * Header menu, in order. Two entries have no page of their own: `/calculators`
+ * is the "Calculators" dropdown built from `calculatorNav`, and `#author` shows
+ * the author box on hover and opens the author profile popup.
  */
 export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
@@ -88,7 +89,7 @@ export const mainNav: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact", mobileLabel: "Contact us" },
-  { href: "/author", label: "Author" },
+  { href: "#author", label: "Author" },
 ];
 
 export const footerNav: { heading: string; links: NavLink[] }[] = [

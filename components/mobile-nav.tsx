@@ -1,20 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type { NavLink } from "@/lib/site-config";
+import type { Author } from "@/data/authors";
+import { AuthorDialog } from "./author-profile";
 
 export function MobileNav({
   links,
   calculators,
+  author,
 }: {
   links: NavLink[];
   /** Links shown under the "Calculators" toggle */
   calculators: NavLink[];
+  /** Opened in a popup by the "Author" item (there is no hover on touch screens) */
+  author: Author;
 }) {
   const [open, setOpen] = useState(false);
   const [calculatorsOpen, setCalculatorsOpen] = useState(false);
+  const [authorOpen, setAuthorOpen] = useState(false);
+  const closeAuthor = useCallback(() => setAuthorOpen(false), []);
   const close = () => {
     setOpen(false);
     setCalculatorsOpen(false);
@@ -72,6 +79,18 @@ export function MobileNav({
                       </ul>
                     )}
                   </>
+                ) : link.href === "#author" ? (
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      close();
+                      setAuthorOpen(true);
+                    }}
+                    className="block w-full rounded-md px-2 py-3 text-left text-ink hover:bg-beige"
+                  >
+                    {link.mobileLabel ?? link.label}
+                  </button>
                 ) : (
                   <Link href={link.href} onClick={close} className="block rounded-md px-2 py-3 text-ink hover:bg-beige">
                     {link.mobileLabel ?? link.label}
@@ -88,6 +107,7 @@ export function MobileNav({
           </ul>
         </nav>
       )}
+      <AuthorDialog author={author} open={authorOpen} onClose={closeAuthor} />
     </div>
   );
 }

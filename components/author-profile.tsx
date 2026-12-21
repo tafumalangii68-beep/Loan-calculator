@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
@@ -9,7 +9,6 @@ import {
   House,
   Percent,
   Target,
-  UserRound,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -156,62 +155,66 @@ function FinanceIllustration() {
 }
 
 /**
- * Author profile card with a button that opens the full profile in a modal.
- * The modal is a native <dialog>: focus is trapped inside it and Escape closes
- * it; clicking the backdrop also closes it, and the page behind cannot scroll.
+ * Full author profile in a modal, opened and closed by the parent through
+ * `open` / `onClose`. It is a native <dialog>: focus moves inside, Escape and a
+ * click on the backdrop close it, and the page behind cannot scroll. It is
+ * portalled to <body> so surrounding styles (header, article text) never reach it.
  */
-export function AuthorProfile({ author }: { author: Author }) {
+export function AuthorDialog({
+  author,
+  open,
+  onClose,
+}: {
+  author: Author;
+  open: boolean;
+  onClose: () => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  // The dialog is portalled to <body> so article styles on the page do not reach it;
-  // portals need the DOM, so it renders after hydration.
+  // Portals need the DOM, so the dialog renders after hydration.
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false,
   );
 
-  const open = () => {
-    document.documentElement.style.overflow = "hidden";
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
-
-  // Restore page scrolling however the dialog closes (button, Escape, backdrop)
-  // and if the page navigates away while it is open.
+  // Keep the native dialog in step with `open`, and lock page scrolling while it shows.
   useEffect(() => {
     const dialog = dialogRef.current;
-    const unlock = () => {
-      document.documentElement.style.overflow = "";
-    };
-    dialog?.addEventListener("close", unlock);
-    return () => {
-      dialog?.removeEventListener("close", unlock);
-      unlock();
-    };
-  }, [mounted]);
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      document.documentElement.style.overflow = "hidden";
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open, mounted]);
 
-  const titleId = "author-profile-title";
+  // However it closes (button, Escape, backdrop), unlock scrolling and tell the parent.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const handleClose = () => {
+      document.documentElement.style.overflow = "";
+      onClose();
+    };
+    dialog?.addEventListener("close", handleClose);
+    return () => dialog?.removeEventListener("close", handleClose);
+  }, [mounted, onClose]);
+
+  // Never leave the page locked if this unmounts while open.
+  useEffect(
+    () => () => {
+      document.documentElement.style.overflow = "";
+    },
+    [],
+  );
+
+  const close = () => dialogRef.current?.close();
+  // Unique per instance: the desktop and mobile menus each mount one.
+  const uid = useId();
+  const titleId = `${uid}-title`;
 
   return (
     <>
-      <div className="not-prose flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
-        <AuthorPortrait author={author} size="sm" />
-        <div className="min-w-0 flex-1">
-          <span className="block text-lg font-semibold text-ink">
-            {author.name}
-          </span>
-          <span className="block text-sm text-muted">{author.role}</span>
-        </div>
-        <button
-          type="button"
-          onClick={open}
-          className="btn-primary gap-2 rounded-full px-5"
-        >
-          <UserRound aria-hidden="true" className="size-4" />
-          View author profile
-        </button>
-      </div>
-
       {mounted &&
         createPortal(
           <dialog
@@ -255,9 +258,9 @@ export function AuthorProfile({ author }: { author: Author }) {
 
                 {/* Content */}
                 <div className="bg-surface px-5 pt-8 pb-8 sm:px-8 md:px-10 md:pt-12 lg:px-12 lg:pb-12">
-                  <section aria-labelledby="author-about">
+                  <section aria-labelledby={`${uid}-about`}>
                     <h3
-                      id="author-about"
+                      id={`${uid}-about`}
                       className="pr-12 font-serif text-2xl font-semibold tracking-tight text-accent"
                     >
                       About {author.name}
@@ -269,9 +272,9 @@ export function AuthorProfile({ author }: { author: Author }) {
                     </div>
                   </section>
 
-                  <section aria-labelledby="author-expertise" className="mt-8">
+                  <section aria-labelledby={`${uid}-expertise`} className="mt-8">
                     <h3
-                      id="author-expertise"
+                      id={`${uid}-expertise`}
                       className="font-serif text-2xl font-semibold tracking-tight text-accent"
                     >
                       My Expertise
@@ -300,9 +303,9 @@ export function AuthorProfile({ author }: { author: Author }) {
                     </ul>
                   </section>
 
-                  <section aria-labelledby="author-approach" className="mt-8">
+                  <section aria-labelledby={`${uid}-approach`} className="mt-8">
                     <h3
-                      id="author-approach"
+                      id={`${uid}-approach`}
                       className="font-serif text-2xl font-semibold tracking-tight text-accent"
                     >
                       Editorial Approach

@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...calculatorGuides.map((g) => page(`/guides/${g.slug}`, g.updated, 0.7)),
     page("/faq", launched, 0.5),
     page("/about", launched, 0.4),
-    page("/author", topicsLaunched, 0.4),
     page("/contact", launched, 0.3),
     page("/disclaimer", siteConfig.legalUpdated, 0.2),
     page("/privacy-policy", siteConfig.legalUpdated, 0.2),

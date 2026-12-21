@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // The author page was replaced by the Author popup in the header.
+      { source: "/author", destination: "/about", permanent: true },
       // The mortgage page moved; keep old links and any indexed URL working.
       { source: "/mortgage-calculator", destination: "/mortgage-loan-calculator", permanent: true },
       // Blog articles used to live at /guides/<slug>; keep old links and any indexed
