@@ -40,13 +40,13 @@ const SOCIAL: { key: keyof typeof siteConfig.social; label: string; path: string
 ];
 
 const linkClass =
-  "group/link flex items-center gap-2 py-1.5 text-[0.92rem] text-ink/80 transition-colors duration-200 hover:text-accent";
+  "group/link flex cursor-pointer items-center gap-2 py-1.5 text-[0.92rem] text-ink/80 transition-colors duration-200 hover:text-accent-bright focus-visible:text-accent-bright";
 
 function Chevron() {
   return (
     <ChevronRight
       aria-hidden="true"
-      className="size-3.5 shrink-0 text-accent transition-transform duration-200 group-hover/link:translate-x-0.5"
+      className="size-3.5 shrink-0 text-accent transition-[color,transform] duration-200 group-hover/link:translate-x-0.5 group-hover/link:text-accent-bright group-focus-visible/link:text-accent-bright"
       strokeWidth={2.5}
     />
   );
@@ -55,7 +55,11 @@ function Chevron() {
 /** Calculator, coins and leaves under the brand text. */
 function BrandIllustration() {
   return (
-    <svg viewBox="0 0 180 80" aria-hidden="true" className="mt-5 h-auto w-32">
+    <svg
+      viewBox="0 0 180 80"
+      aria-hidden="true"
+      className="mt-5 h-auto w-32 transition-transform duration-300 ease-out hover:-translate-y-1"
+    >
       <ellipse cx="90" cy="74" rx="82" ry="5" className="fill-accent/10" />
       <path d="M22 74c-6-16-2-30 8-40" className="fill-none stroke-sage" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M30 34c-12 0-18 8-18 16 10-1 17-7 18-16Z" className="fill-sage" />
@@ -96,7 +100,10 @@ function FooterLandscape() {
         <path d="M0 80c200-30 420-35 640-10s420 30 560 5 220-20 240-15v50H0Z" className="fill-sage/25" />
         <path d="M0 96c240-18 480-20 720-6s480 16 720-4v24H0Z" className="fill-accent/15" />
       </svg>
-      <svg viewBox="0 0 160 90" className="absolute right-4 bottom-2 h-auto w-20 sm:right-8 sm:w-24">
+      <svg
+        viewBox="0 0 160 90"
+        className="pointer-events-auto absolute right-4 bottom-2 h-auto w-20 transition-transform duration-300 ease-out hover:-translate-y-1 sm:right-8 sm:w-24"
+      >
         {/* trees */}
         <rect x="22" y="56" width="4" height="22" rx="2" className="fill-accent/70" />
         <ellipse cx="24" cy="48" rx="13" ry="17" className="fill-sage" />
@@ -139,7 +146,7 @@ export function SiteFooter() {
                     href={siteConfig.social[key]!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent transition-[background-color,border-color,color,transform] duration-200 hover:scale-110 hover:border-accent-bright hover:bg-accent-soft hover:text-accent-bright focus-visible:scale-110"
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
                       <path d={path} />
@@ -159,11 +166,11 @@ export function SiteFooter() {
           const headingId = `footer-${group.heading.toLowerCase()}`;
           return (
             <nav key={group.heading} aria-labelledby={headingId} className="lg:pl-10">
-              <div className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <div className="group/heading flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent transition-transform duration-300 group-hover/heading:-rotate-6">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.9} />
                 </span>
-                <h2 id={headingId} className="text-lg font-bold text-accent">
+                <h2 id={headingId} className="text-lg font-bold text-accent transition-colors duration-200 hover:text-accent-bright">
                   {group.heading}
                 </h2>
               </div>

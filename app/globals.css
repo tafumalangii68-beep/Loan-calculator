@@ -16,6 +16,8 @@
   --color-accent: #205c40;
   --color-accent-strong: #174831;
   --color-accent-soft: #e9f0e4;
+  /* Brighter green for hover states (footer links) */
+  --color-accent-bright: #278a45;
   --color-sage: #759879;
   --color-beige: #f3eee5;
   --color-clay: #cdb994;
@@ -45,6 +47,7 @@
   --color-accent: #6cc093;
   --color-accent-strong: #93d6b0;
   --color-accent-soft: #1f3328;
+  --color-accent-bright: #8fdcaf;
   --color-sage: #6f9a78;
   --color-beige: #252923;
   --color-clay: #9c8a62;
