@@ -62,8 +62,8 @@ export default function HomePage() {
               Loan Calculator
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              Calculate your monthly payment, total interest, and loan cost for any type of loan. Compare options and
-              plan your finances with confidence.
+              Use our free online loan calculator to estimate monthly loan payments, total interest and repayment costs.
+              Compare different interest rates, loan terms and extra payments to understand the true cost of borrowing.
             </p>
             <div className="mt-6 max-w-xl">
               <CountrySelector countries={selectorCountries()} />
