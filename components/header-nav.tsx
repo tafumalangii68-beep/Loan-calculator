@@ -8,18 +8,16 @@ import { navLinkClass } from "./nav-styles";
 
 /**
  * Desktop header menu: links in a rounded pill, with the current section
- * highlighted. The Calculators and Blog items are server-rendered dropdowns
- * passed in as slots.
+ * highlighted. The Calculators item is a server-rendered dropdown passed in
+ * as a slot; every other item, Blog included, is a plain link.
  */
 export function HeaderNav({
   links,
   calculatorsMenu,
-  blogMenu,
   calculatorPaths,
 }: {
   links: NavLink[];
   calculatorsMenu: ReactNode;
-  blogMenu: ReactNode;
   /** Paths that belong to the Calculators section (calculators, /countries, country pages) */
   calculatorPaths: string[];
 }) {
@@ -38,8 +36,6 @@ export function HeaderNav({
             <li key={link.href} data-active={active} className="group/item">
               {link.href === "/calculators" ? (
                 calculatorsMenu
-              ) : link.href === "/blog" ? (
-                blogMenu
               ) : (
                 <Link href={link.href} aria-current={active ? "page" : undefined} className={navLinkClass}>
                   {link.label}

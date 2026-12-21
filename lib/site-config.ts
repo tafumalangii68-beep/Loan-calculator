@@ -89,7 +89,7 @@ export const calculatorNav: NavLink[] = [
 export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/blog", label: "Blog", mobileLabel: "Blog: all articles" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact", mobileLabel: "Contact us" },
