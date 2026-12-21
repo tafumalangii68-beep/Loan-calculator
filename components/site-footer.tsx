@@ -40,7 +40,7 @@ const SOCIAL: { key: keyof typeof siteConfig.social; label: string; path: string
 ];
 
 const linkClass =
-  "group/link flex items-center gap-2 py-2.5 text-[0.95rem] text-ink/80 transition-colors duration-200 hover:text-accent";
+  "group/link flex items-center gap-2 py-1.5 text-[0.92rem] text-ink/80 transition-colors duration-200 hover:text-accent";
 
 function Chevron() {
   return (
@@ -55,7 +55,7 @@ function Chevron() {
 /** Calculator, coins and leaves under the brand text. */
 function BrandIllustration() {
   return (
-    <svg viewBox="0 0 180 80" aria-hidden="true" className="mt-8 h-auto w-40">
+    <svg viewBox="0 0 180 80" aria-hidden="true" className="mt-5 h-auto w-32">
       <ellipse cx="90" cy="74" rx="82" ry="5" className="fill-accent/10" />
       <path d="M22 74c-6-16-2-30 8-40" className="fill-none stroke-sage" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M30 34c-12 0-18 8-18 16 10-1 17-7 18-16Z" className="fill-sage" />
@@ -91,12 +91,12 @@ function BrandIllustration() {
 function FooterLandscape() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0">
-      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="block h-20 w-full sm:h-24">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="block h-12 w-full sm:h-14">
         <path d="M0 60C180 20 360 30 540 55s360 40 540 10 300-40 360-30v75H0Z" className="fill-accent-soft" />
         <path d="M0 80c200-30 420-35 640-10s420 30 560 5 220-20 240-15v50H0Z" className="fill-sage/25" />
         <path d="M0 96c240-18 480-20 720-6s480 16 720-4v24H0Z" className="fill-accent/15" />
       </svg>
-      <svg viewBox="0 0 160 90" className="absolute right-4 bottom-3 h-auto w-28 sm:right-8 sm:w-36">
+      <svg viewBox="0 0 160 90" className="absolute right-4 bottom-2 h-auto w-20 sm:right-8 sm:w-24">
         {/* trees */}
         <rect x="22" y="56" width="4" height="22" rx="2" className="fill-accent/70" />
         <ellipse cx="24" cy="48" rx="13" ry="17" className="fill-sage" />
@@ -120,19 +120,19 @@ export function SiteFooter() {
   const socials = SOCIAL.filter((s) => siteConfig.social[s.key]);
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line bg-paper">
-      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-12 px-4 pt-14 pb-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-x-0">
+    <footer className="relative mt-20 overflow-hidden border-t border-line bg-paper">
+      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-4 pt-10 pb-6 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-x-0">
         {/* Brand */}
         <div className="lg:border-r lg:border-line lg:pr-10">
           <Link href="/" className="inline-block rounded-md" aria-label={`${siteConfig.name} — home`}>
-            <Logo className="h-14" />
+            <Logo className="h-12" />
           </Link>
-          <p className="mt-5 max-w-xs leading-relaxed text-muted">
+          <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-muted">
             Free, private loan calculators and plain-English guides to help you compare loans, plan payments, and make
             smarter financial decisions.
           </p>
           {socials.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2.5" aria-label={`${siteConfig.name} on social media`}>
+            <ul className="mt-5 flex flex-wrap gap-2.5" aria-label={`${siteConfig.name} on social media`}>
               {socials.map(({ key, label, path }) => (
                 <li key={key}>
                   <a
@@ -160,14 +160,14 @@ export function SiteFooter() {
           return (
             <nav key={group.heading} aria-labelledby={headingId} className="lg:pl-10">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.9} />
                 </span>
                 <h2 id={headingId} className="text-lg font-bold text-accent">
                   {group.heading}
                 </h2>
               </div>
-              <ul className="mt-4 divide-y divide-line">
+              <ul className="mt-3 divide-y divide-line">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className={linkClass}>
@@ -192,8 +192,8 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom bar; the bottom padding leaves room for the hills. */}
-      <div className="relative mx-auto max-w-6xl px-4 pb-28 sm:px-6 sm:pb-32">
-        <p className="border-t border-line pt-6 text-sm text-muted">
+      <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <p className="border-t border-line pt-4 text-sm text-muted">
           © {year} {siteConfig.name}. All rights reserved.
         </p>
       </div>
