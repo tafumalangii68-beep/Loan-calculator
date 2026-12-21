@@ -24,7 +24,7 @@ export function GuideCards({
   return (
     <ul className={`grid gap-5 sm:grid-cols-2 ${items.length >= 3 ? "lg:grid-cols-3" : ""}`}>
       {items.map((guide) => {
-        const href = `/guides/${guide.slug}`;
+        const href = `/blog/${guide.slug}`;
         const image = getPageImage(href);
         return (
           <li key={guide.slug}>

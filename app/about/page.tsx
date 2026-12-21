@@ -74,8 +74,8 @@ export default function AboutPage() {
       <section aria-labelledby="content">
         <h2 id="content">How we write our guides</h2>
         <p>
-          Our <Link href="/guides">blog</Link> explains the ideas behind the calculators, starting with{" "}
-          <Link href="/guides/how-loan-amortization-works">how loan amortization works</Link>.
+          Our <Link href="/blog">blog</Link> explains the ideas behind the calculators, starting with{" "}
+          <Link href="/blog/how-loan-amortization-works">how loan amortization works</Link>.
         </p>
         <ul>
           <li>We explain how loans work in plain English, with worked examples you can check yourself.</li>

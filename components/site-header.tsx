@@ -21,7 +21,7 @@ export function SiteHeader() {
 
         <HeaderNav
           links={mainNav}
-          blogMenu={<BlogMenu label={mainNav.find((l) => l.href === "/guides")?.label ?? "Blog"} />}
+          blogMenu={<BlogMenu label={mainNav.find((l) => l.href === "/blog")?.label ?? "Blog"} />}
           countryPaths={countries.map((c) => `/${c.slug}`)}
         />
 
@@ -29,7 +29,7 @@ export function SiteHeader() {
           <SiteSearch index={searchIndex} />
           <MobileNav
             links={mainNav}
-            blogPosts={guides.map((g) => ({ href: `/guides/${g.slug}`, label: g.title }))}
+            blogPosts={guides.map((g) => ({ href: `/blog/${g.slug}`, label: g.title }))}
           />
         </div>
       </div>

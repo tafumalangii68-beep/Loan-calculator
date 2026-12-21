@@ -51,7 +51,7 @@ export function buildSearchIndex(): SearchEntry[] {
     })),
     ...guides.map((guide) => ({
       title: guide.title,
-      href: `/guides/${guide.slug}`,
+      href: `/blog/${guide.slug}`,
       summary: guide.metaDescription,
       kind: "Blog",
       keywords: guide.sections.map((s) => s.heading).join(" "),

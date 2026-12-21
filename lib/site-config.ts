@@ -57,7 +57,7 @@ export const mainNav: NavLink[] = [
   { href: "/personal-loan-calculator", label: "Personal", mobileLabel: "Personal loan calculator" },
   { href: "/student-loan-calculator", label: "Student", mobileLabel: "Student loan calculator" },
   { href: "/countries", label: "Europe", mobileLabel: "Loan calculators by country" },
-  { href: "/guides", label: "Blog", mobileLabel: "Blog: all articles" },
+  { href: "/blog", label: "Blog", mobileLabel: "Blog: all articles" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact", mobileLabel: "Contact us" },
@@ -78,10 +78,10 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Blog",
     links: [
-      { href: "/guides", label: "All articles" },
-      { href: "/guides/how-loan-amortization-works", label: "How amortization works" },
-      { href: "/guides/apr-vs-interest-rate", label: "APR vs. interest rate" },
-      { href: "/guides/extra-loan-payments", label: "Paying extra on a loan" },
+      { href: "/blog", label: "All articles" },
+      { href: "/blog/how-loan-amortization-works", label: "How amortization works" },
+      { href: "/blog/apr-vs-interest-rate", label: "APR vs. interest rate" },
+      { href: "/blog/extra-loan-payments", label: "Paying extra on a loan" },
       { href: "/faq", label: "FAQ" },
     ],
   },

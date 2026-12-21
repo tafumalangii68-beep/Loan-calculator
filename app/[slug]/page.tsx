@@ -90,7 +90,7 @@ export default async function LoanTypePage({ params }: PageProps<"/[slug]">) {
               The {page.shortName.toLowerCase()} calculator uses the same fixed-rate amortization formula as our main{" "}
               <Link href="/">loan calculator</Link>. Interest is charged monthly on the remaining balance, and equal
               payments pay off the loan by the end of the term. For a step-by-step walkthrough, read{" "}
-              <Link href="/guides/how-loan-amortization-works">how loan amortization works</Link>.
+              <Link href="/blog/how-loan-amortization-works">how loan amortization works</Link>.
             </p>
           </section>
 

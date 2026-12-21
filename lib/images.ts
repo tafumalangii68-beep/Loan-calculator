@@ -31,35 +31,35 @@ export const pageImages: Record<string, SiteImage> = {
     src: "/images/student-loan-calculator.webp",
     alt: "Graduation cap on a stack of books next to a laptop showing a payoff progress bar",
   },
-  "/guides": {
+  "/blog": {
     src: "/images/blog.webp",
     alt: "Open notebook with charts and checklists, a magnifying glass and a pencil",
   },
-  "/guides/how-loan-amortization-works": {
+  "/blog/how-loan-amortization-works": {
     src: "/images/how-loan-amortization-works.webp",
     alt: "Stacked bar chart where the principal share of each payment grows and the interest share shrinks over time",
   },
-  "/guides/extra-loan-payments": {
+  "/blog/extra-loan-payments": {
     src: "/images/extra-loan-payments.webp",
     alt: "Shortcut arrow with growing coin stacks skipping a long winding road to reach the finish flag sooner",
   },
-  "/guides/apr-vs-interest-rate": {
+  "/blog/apr-vs-interest-rate": {
     src: "/images/apr-vs-interest-rate.webp",
     alt: "Balance scale comparing two loan offers, the side with extra fee tags weighing more",
   },
-  "/guides/apr-names-in-europe": {
+  "/blog/apr-names-in-europe": {
     src: "/images/apr-names-in-europe.webp",
     alt: "Loan offer cards with the flags of the EU, Germany, France, Spain and Italy, a percent sign, coins and a map of Europe",
   },
-  "/guides/fixed-vs-variable-rates-europe": {
+  "/blog/fixed-vs-variable-rates-europe": {
     src: "/images/fixed-vs-variable-rates-europe.webp",
     alt: "Chart on an easel: a flat fixed-rate line marked with an anchor and a wavy variable-rate line marked with waves",
   },
-  "/guides/mortgage-in-germany-as-a-foreigner": {
+  "/blog/mortgage-in-germany-as-a-foreigner": {
     src: "/images/mortgage-in-germany-as-a-foreigner.webp",
     alt: "German half-timbered house behind a table with house keys, a loan document folder, a calculator, gold coins and a German flag",
   },
-  "/guides/annuity-vs-linear-repayment": {
+  "/blog/annuity-vs-linear-repayment": {
     src: "/images/annuity-vs-linear-repayment.webp",
     alt: "Two bar charts: equal annuity repayments on the left and falling linear repayments on the right, with euro coins",
   },

@@ -29,7 +29,7 @@ export default function NotFound() {
             </li>
           ))}
           <li>
-            <Link href="/guides" className="link">
+            <Link href="/blog" className="link">
               Guides
             </Link>
           </li>

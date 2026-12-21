@@ -38,7 +38,7 @@ export function MobileNav({ links, blogPosts = [] }: { links: NavLink[]; blogPos
                 <Link href={link.href} onClick={close} className="block rounded-md px-2 py-3 text-ink hover:bg-beige">
                   {link.mobileLabel ?? link.label}
                 </Link>
-                {link.href === "/guides" && blogPosts.length > 0 && (
+                {link.href === "/blog" && blogPosts.length > 0 && (
                   <ul className="mb-1 ml-3 border-l border-line pl-2">
                     {blogPosts.map((post) => (
                       <li key={post.href}>

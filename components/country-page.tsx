@@ -213,7 +213,7 @@ export async function CountryPage({ country }: { country: Country }) {
                 <ul>
                   {countryGuides.map((g) => (
                     <li key={g.slug}>
-                      <Link href={`/guides/${g.slug}`}>{g.title}</Link>
+                      <Link href={`/blog/${g.slug}`}>{g.title}</Link>
                     </li>
                   ))}
                 </ul>
@@ -243,9 +243,9 @@ export async function CountryPage({ country }: { country: Country }) {
               treat it as an estimate and rely on the figure in your offer.
             </p>
             <p>
-              See <Link href="/guides/apr-names-in-europe">what the APR is called across Europe</Link>, whether a{" "}
-              <Link href="/guides/fixed-vs-variable-rates-europe">fixed or variable rate</Link> suits you, and{" "}
-              <Link href="/guides/how-loan-amortization-works">how amortization works</Link> to read the schedule.
+              See <Link href="/blog/apr-names-in-europe">what the APR is called across Europe</Link>, whether a{" "}
+              <Link href="/blog/fixed-vs-variable-rates-europe">fixed or variable rate</Link> suits you, and{" "}
+              <Link href="/blog/how-loan-amortization-works">how amortization works</Link> to read the schedule.
             </p>
           </section>
 
@@ -264,7 +264,7 @@ export async function CountryPage({ country }: { country: Country }) {
             <p>
               A one-point higher rate raises both the repayment and the total interest, while a shorter term raises the
               repayment but cuts the interest. Paying extra each month has a similar effect; see{" "}
-              <Link href="/guides/extra-loan-payments">how extra payments reduce interest</Link>.
+              <Link href="/blog/extra-loan-payments">how extra payments reduce interest</Link>.
             </p>
           </section>
 

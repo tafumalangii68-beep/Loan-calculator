@@ -18,7 +18,7 @@ export function BlogMenu({ label }: { label: string }) {
   return (
     <DropdownShell>
       <Link
-        href="/guides"
+        href="/blog"
         className={navLinkClass}
       >
         {label}
@@ -30,7 +30,7 @@ export function BlogMenu({ label }: { label: string }) {
           <p className="px-2 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted uppercase">Latest articles</p>
           <ul>
             {latest.map((guide) => {
-              const href = `/guides/${guide.slug}`;
+              const href = `/blog/${guide.slug}`;
               const image = getPageImage(href);
               return (
                 <li key={guide.slug}>
@@ -56,7 +56,7 @@ export function BlogMenu({ label }: { label: string }) {
             })}
           </ul>
           <Link
-            href="/guides"
+            href="/blog"
             className="mt-1 flex items-center justify-center gap-1.5 rounded-xl bg-accent-soft px-3 py-2.5 text-sm font-semibold text-accent hover:bg-accent-soft/70"
           >
             View all articles

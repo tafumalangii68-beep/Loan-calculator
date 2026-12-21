@@ -19,18 +19,18 @@ type AutoLink = { pattern: RegExp; href: string };
 
 /** Links to guides only, safe on European pages (no links to US calculators). */
 export const guideAutoLinks: AutoLink[] = [
-  { pattern: /\bGerman (?:mortgages?|home loans?)\b/i, href: "/guides/mortgage-in-germany-as-a-foreigner" },
-  { pattern: /\bEuribor\b/,href: "/guides/fixed-vs-variable-rates-europe" },
-  { pattern: /\bAPRC\b/, href: "/guides/apr-names-in-europe" },
-  { pattern: /\bannuity (?:loans?|mortgages?|repayments?)\b/i, href: "/guides/annuity-vs-linear-repayment" },
-  { pattern: /\b(?:serial|linear) (?:loans?|repayments?)\b/i, href: "/guides/annuity-vs-linear-repayment" },
-  { pattern: /\bamortization schedules?\b/i, href: "/guides/how-loan-amortization-works" },
+  { pattern: /\bGerman (?:mortgages?|home loans?)\b/i, href: "/blog/mortgage-in-germany-as-a-foreigner" },
+  { pattern: /\bEuribor\b/,href: "/blog/fixed-vs-variable-rates-europe" },
+  { pattern: /\bAPRC\b/, href: "/blog/apr-names-in-europe" },
+  { pattern: /\bannuity (?:loans?|mortgages?|repayments?)\b/i, href: "/blog/annuity-vs-linear-repayment" },
+  { pattern: /\b(?:serial|linear) (?:loans?|repayments?)\b/i, href: "/blog/annuity-vs-linear-repayment" },
+  { pattern: /\bamortization schedules?\b/i, href: "/blog/how-loan-amortization-works" },
 ];
 
 const autoLinks: AutoLink[] = [
   ...guideAutoLinks,
-  { pattern: /\bAPRs?\b/, href: "/guides/apr-vs-interest-rate" },
-  { pattern: /\bextra (?:monthly )?payments?\b/i, href: "/guides/extra-loan-payments" },
+  { pattern: /\bAPRs?\b/, href: "/blog/apr-vs-interest-rate" },
+  { pattern: /\bextra (?:monthly )?payments?\b/i, href: "/blog/extra-loan-payments" },
   { pattern: /\bmortgages?\b/i, href: "/mortgage-loan-calculator" },
   { pattern: /\b(?:auto|car) loans?\b/i, href: "/auto-loan-calculator" },
   { pattern: /\bpersonal loans?\b/i, href: "/personal-loan-calculator" },

@@ -245,7 +245,7 @@ export default function HomePage() {
               </li>
               <li>
                 <strong>The amount.</strong> Every dollar borrowed earns interest until it’s repaid, so a larger down
-                payment or <Link href="/guides/extra-loan-payments">extra principal payments</Link> reduce the total.
+                payment or <Link href="/blog/extra-loan-payments">extra principal payments</Link> reduce the total.
               </li>
             </ul>
             <p>Here’s the same $25,000 loan under four different rates and terms:</p>
@@ -261,7 +261,7 @@ export default function HomePage() {
             <p>
               The lowest monthly payment is rarely the cheapest loan. When comparing offers, also look at the APR, which
               includes fees as well as interest — our guide to{" "}
-              <Link href="/guides/apr-vs-interest-rate">APR vs. interest rate</Link> explains the difference.
+              <Link href="/blog/apr-vs-interest-rate">APR vs. interest rate</Link> explains the difference.
             </p>
           </div>
         </section>
@@ -318,7 +318,7 @@ export default function HomePage() {
             <GuideCards />
           </div>
           <p className="mt-6 text-sm text-muted">
-            <Link href="/guides" className="link">
+            <Link href="/blog" className="link">
               See all blog articles
             </Link>
           </p>
@@ -366,7 +366,7 @@ export default function HomePage() {
               <ArrowRight aria-hidden="true" className="size-4" />
             </a>
             <Link
-              href="/guides"
+              href="/blog"
               className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               Read the blog

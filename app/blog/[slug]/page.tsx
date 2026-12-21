@@ -21,14 +21,14 @@ export function generateStaticParams() {
   return guides.map((guide) => ({ slug: guide.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/guides/[slug]">) {
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
   return buildMetadata({
     title: guide.metaTitle,
     description: guide.metaDescription,
-    path: `/guides/${guide.slug}`,
+    path: `/blog/${guide.slug}`,
     type: "article",
   });
 }
@@ -43,12 +43,12 @@ function calculatorName(href: string) {
   return getLoanType(href.slice(1))?.h1 ?? href;
 }
 
-export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
+export default async function GuidePage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
 
-  const path = `/guides/${guide.slug}`;
+  const path = `/blog/${guide.slug}`;
   const image = getPageImage(path);
 
   return (
@@ -71,7 +71,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
-          { name: "Blog", path: "/guides" },
+          { name: "Blog", path: "/blog" },
           { name: guide.title, path },
         ]}
       />

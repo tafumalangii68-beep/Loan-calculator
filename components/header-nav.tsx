@@ -33,7 +33,7 @@ export function HeaderNav({
           const active = isActive(link.href);
           return (
             <li key={link.href} data-active={active} className="group/item">
-              {link.href === "/guides" ? (
+              {link.href === "/blog" ? (
                 blogMenu
               ) : (
                 <Link href={link.href} aria-current={active ? "page" : undefined} className={navLinkClass}>

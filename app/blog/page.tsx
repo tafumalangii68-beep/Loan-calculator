@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   title: "Loan Blog & Guides",
   description:
     "The LoanCalm blog: plain-English guides to how loans work — amortization, APR vs. interest rate, and how extra payments reduce interest — with worked examples.",
-  path: "/guides",
+  path: "/blog",
 });
 
 export default function GuidesPage() {
@@ -19,7 +19,7 @@ export default function GuidesPage() {
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
-          { name: "Blog", path: "/guides" },
+          { name: "Blog", path: "/blog" },
         ]}
       />
       <div className="mt-6 grid items-center gap-8 md:grid-cols-2">
@@ -33,7 +33,7 @@ export default function GuidesPage() {
             .
           </p>
         </div>
-        <PageImage path="/guides" priority sizes="(min-width: 768px) 50vw, 100vw" />
+        <PageImage path="/blog" priority sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
 
       <section aria-labelledby="articles" className="mt-12">
