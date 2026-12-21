@@ -4,34 +4,15 @@ import { Container } from "@/components/content-blocks";
 import { GuideCards } from "@/components/guide-cards";
 import { LoanCategoryCards } from "@/components/loan-category-cards";
 import { PageImage } from "@/components/page-image";
-import { guides } from "@/data/guides";
-import { europeGuides } from "@/data/guides-europe";
+import { calculatorGuides } from "@/data/calculator-guides";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Loan Guides by Topic",
+  title: "Loan Calculator Guides: How to Use Each Calculator",
   description:
-    "LoanCalm loan guides grouped by topic: loan basics like amortization, APR and extra payments, and borrowing in Europe, from Euribor to annuity repayment and getting a mortgage in Germany.",
+    "Step-by-step guides to the LoanCalm loan calculators: what to enter, how to read the monthly payment, total interest and amortization schedule, and how to compare loan offers.",
   path: "/guides",
 });
-
-const europeSlugs = new Set(europeGuides.map((g) => g.slug));
-
-/** The blog lists articles by date; this page groups the same articles by topic. */
-const topics = [
-  {
-    id: "loan-basics",
-    title: "Loan basics",
-    intro: "How any fixed-rate loan works: what you pay each month, what it costs in total and how to pay it off faster.",
-    slugs: guides.filter((g) => !europeSlugs.has(g.slug)).map((g) => g.slug),
-  },
-  {
-    id: "borrowing-in-europe",
-    title: "Borrowing in Europe",
-    intro: "Rates, repayment styles and local terms you meet when you borrow in a European country.",
-    slugs: [...europeSlugs],
-  },
-];
 
 export default function GuidesPage() {
   return (
@@ -44,11 +25,12 @@ export default function GuidesPage() {
       />
       <div className="mt-6 grid items-center gap-8 md:grid-cols-2">
         <div>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Loan guides by topic</h1>
+          <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Loan calculator guides</h1>
           <p className="mt-3 text-lg leading-relaxed text-muted">
-            Plain-English guides grouped by subject, with worked examples you can check in our{" "}
-            <Link href="/" className="link">
-              loan calculator
+            Step-by-step help for every calculator on the site: what to enter, how to read the results, and how to use
+            them to compare loans. Start with the{" "}
+            <Link href="/guides/how-to-use-the-loan-calculator" className="link">
+              loan calculator guide
             </Link>
             .
           </p>
@@ -56,21 +38,18 @@ export default function GuidesPage() {
         <PageImage path="/guides" priority sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
 
-      {topics.map((topic) => (
-        <section key={topic.id} aria-labelledby={topic.id} className="mt-12">
-          <h2 id={topic.id} className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-            {topic.title}
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted">{topic.intro}</p>
-          <div className="mt-6">
-            <GuideCards headingLevel="h3" slugs={topic.slugs} />
-          </div>
-        </section>
-      ))}
+      <section aria-labelledby="all-guides" className="mt-12">
+        <h2 id="all-guides" className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+          All guides
+        </h2>
+        <div className="mt-6">
+          <GuideCards headingLevel="h3" posts={calculatorGuides} basePath="/guides" linkLabel="Read guide" />
+        </div>
+      </section>
 
       <section aria-labelledby="calculators" className="mt-16">
         <h2 id="calculators" className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-          Put it into practice
+          Open a calculator
         </h2>
         <div className="mt-6">
           <LoanCategoryCards />

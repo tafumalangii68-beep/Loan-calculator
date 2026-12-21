@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { guides } from "@/data/guides";
+import type { GuidePage } from "@/types/content";
 import { getPageImage, IMAGE_HEIGHT, IMAGE_WIDTH } from "@/lib/images";
 
 function excerpt(text: string, max = 120) {
@@ -10,27 +11,34 @@ function excerpt(text: string, max = 120) {
 
 /**
  * Blog post cards with thumbnails. Pass `exclude` to hide the current post,
- * `slugs` to pick posts, `newestFirst` to sort by publish date.
+ * `slugs` to pick posts, `newestFirst` to sort by publish date. Blog posts by
+ * default; pass `posts` and `basePath` for another set (e.g. calculator guides).
  */
 export function GuideCards({
   exclude,
   slugs,
   headingLevel = "h3",
   newestFirst = false,
+  posts = guides,
+  basePath = "/blog",
+  linkLabel = "Read article",
 }: {
   exclude?: string;
   slugs?: string[];
   headingLevel?: "h2" | "h3";
   newestFirst?: boolean;
+  posts?: GuidePage[];
+  basePath?: string;
+  linkLabel?: string;
 }) {
   const Heading = headingLevel;
-  const items = guides.filter((g) => g.slug !== exclude && (!slugs || slugs.includes(g.slug)));
+  const items = posts.filter((g) => g.slug !== exclude && (!slugs || slugs.includes(g.slug)));
   if (newestFirst) items.sort((a, b) => b.published.localeCompare(a.published));
 
   return (
     <ul className={`grid gap-5 sm:grid-cols-2 ${items.length >= 3 ? "lg:grid-cols-3" : ""}`}>
       {items.map((guide) => {
-        const href = `/blog/${guide.slug}`;
+        const href = `${basePath}/${guide.slug}`;
         const image = getPageImage(href);
         return (
           <li key={guide.slug}>
@@ -54,7 +62,7 @@ export function GuideCards({
                   {excerpt(guide.metaDescription)}
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                  Read article
+                  {linkLabel}
                   <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </span>

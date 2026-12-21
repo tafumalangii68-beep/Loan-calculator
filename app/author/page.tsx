@@ -2,6 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { SimplePage } from "@/components/simple-page";
 import { guides } from "@/data/guides";
+import { calculatorGuides } from "@/data/calculator-guides";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
@@ -42,12 +43,16 @@ export default function AuthorPage() {
               annuity versus linear repayment, and buying a home abroad.
             </li>
             <li>
+              <strong>Calculator guides:</strong> step-by-step help with each calculator and with comparing loan
+              offers.
+            </li>
+            <li>
               <strong>Calculator pages:</strong> mortgage, auto, personal and student loans, plus calculators for
               European countries in the local currency.
             </li>
           </ul>
           <p>
-            Browse all our articles by topic in our <Link href="/guides">guides</Link>.
+            See our step-by-step <Link href="/guides">calculator guides</Link>.
           </p>
         </section>
 
@@ -87,11 +92,14 @@ export default function AuthorPage() {
             name: siteConfig.name,
             url: siteConfig.url,
           },
-          hasPart: guides.map((g) => ({
-            "@type": "Article",
-            headline: g.title,
-            url: absoluteUrl(`/blog/${g.slug}`),
-          })),
+          hasPart: [
+            ...guides.map((g) => ({ "@type": "Article", headline: g.title, url: absoluteUrl(`/blog/${g.slug}`) })),
+            ...calculatorGuides.map((g) => ({
+              "@type": "Article",
+              headline: g.title,
+              url: absoluteUrl(`/guides/${g.slug}`),
+            })),
+          ],
         }}
       />
     </>

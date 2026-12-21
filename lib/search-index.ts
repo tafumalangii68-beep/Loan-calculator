@@ -1,5 +1,6 @@
 import { loanTypes } from "@/data/loan-types";
 import { guides } from "@/data/guides";
+import { calculatorGuides } from "@/data/calculator-guides";
 import { allFaqs } from "@/data/faqs";
 import { countries, COUNTRY_ALIASES } from "@/data/countries";
 
@@ -56,6 +57,13 @@ export function buildSearchIndex(): SearchEntry[] {
       kind: "Blog",
       keywords: guide.sections.map((s) => s.heading).join(" "),
     })),
+    ...calculatorGuides.map((guide) => ({
+      title: guide.title,
+      href: `/guides/${guide.slug}`,
+      summary: guide.metaDescription,
+      kind: "Guide",
+      keywords: `how to use ${guide.sections.map((s) => s.heading).join(" ")}`,
+    })),
     ...allFaqs.flatMap((group) =>
       group.items.map((faq) => ({
         title: faq.question,
@@ -65,11 +73,11 @@ export function buildSearchIndex(): SearchEntry[] {
       })),
     ),
     {
-      title: "Loan guides by topic",
+      title: "Loan calculator guides",
       href: "/guides",
-      summary: "Every guide grouped by topic: loan basics and borrowing in Europe.",
+      summary: "Step-by-step guides to using each loan calculator.",
       kind: "Page",
-      keywords: "guides articles topics",
+      keywords: "guides how to use help",
     },
     { title: "About LoanCalm", href: "/about", summary: "Who we are and how the calculators work.", kind: "Page" },
     {

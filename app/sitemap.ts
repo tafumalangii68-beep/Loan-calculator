@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { loanTypes } from "@/data/loan-types";
 import { guides } from "@/data/guides";
+import { calculatorGuides } from "@/data/calculator-guides";
 import { countries } from "@/data/countries";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blog", launched, 0.6),
     ...guides.map((g) => page(`/blog/${g.slug}`, g.updated, 0.7)),
     page("/guides", topicsLaunched, 0.6),
+    ...calculatorGuides.map((g) => page(`/guides/${g.slug}`, g.updated, 0.7)),
     page("/faq", launched, 0.5),
     page("/about", launched, 0.4),
     page("/author", topicsLaunched, 0.4),
